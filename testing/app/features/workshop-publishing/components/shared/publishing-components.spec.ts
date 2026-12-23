@@ -42,7 +42,7 @@ describe('Publishing presentation components', () => {
       fields.map((field) => field.getAttribute('formControlName'))
     ).toEqual(['sectionId', 'level', 'brief']);
     expect(element.querySelector('mat-hint')?.textContent).toContain(
-      'Describe the topic, audience, prerequisites and learning objectives.'
+      'Include the audience, prerequisites and a practical learning outcome.'
     );
     expect(
       element.querySelector('textarea')?.getAttribute('placeholder')
@@ -313,7 +313,12 @@ describe('Publishing presentation components', () => {
     ]);
     fixture.detectChanges();
     const element: HTMLElement = fixture.nativeElement;
-    expect(element.textContent).toContain('Price unavailable input');
+    expect(
+      element.querySelector('.model__rates')?.textContent
+    ).toContain('Price unavailable input');
+    expect(
+      element.querySelector('select')?.textContent
+    ).not.toContain('output');
     expect(element.textContent).toContain('$2.00 output');
     expect(
       element.querySelector('[role="alert"]')?.textContent

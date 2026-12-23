@@ -5,11 +5,10 @@ import {
   output,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 
 @Component({
   selector: 'ngx-publishing-repair-review',
-  imports: [MatButtonModule, NgxButton],
+  imports: [MatButtonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="repair-review" aria-label="AI repair changes">
@@ -41,8 +40,6 @@ import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
       }
       <button
         mat-button
-        ngxButton
-        surface="outline"
         type="button"
         [disabled]="locked()"
         (click)="restore.emit()"

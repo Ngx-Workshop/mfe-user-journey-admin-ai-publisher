@@ -1,5 +1,4 @@
 import { MatButtonModule } from '@angular/material/button';
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -16,7 +15,7 @@ import { PreparationActivity } from '../../models/publishing.models';
     '[class.activity--compact]': 'compact()',
     '[attr.data-status]': 'activity().status',
   },
-  imports: [MatButtonModule, NgxButton],
+  imports: [MatButtonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="activity__marker" aria-hidden="true">{{
@@ -49,8 +48,6 @@ import { PreparationActivity } from '../../models/publishing.models';
         </p>
         <button
           mat-button
-          ngxButton
-          surface="outline"
           type="button"
           [disabled]="locked() || !repairModel()"
           [attr.aria-label]="'Fix ' + activity().label + ' with AI'"
@@ -82,21 +79,22 @@ import { PreparationActivity } from '../../models/publishing.models';
       grid-template-columns: 1rem minmax(0, 1fr);
       gap: 0.35rem;
       padding: 0.55rem 0;
-      font-size: 0.78rem;
+      font-size: 0.95rem;
     }
     :host(.activity--compact) .activity__status {
       display: block;
       margin-left: 0;
-      font-size: 0.72rem;
+      font-size: 0.86rem;
     }
     :host(.activity--compact) p {
       margin: 0.4rem 0;
       line-height: 1.4;
-      font-size: 0.75rem;
+      font-size: 0.875rem;
     }
     .activity__marker {
       color: var(--ngx-color-primary);
     }
+    :host([data-status='failed']) .activity__status,
     :host([data-status='failed']) .activity__marker {
       color: var(--ngx-color-error);
     }

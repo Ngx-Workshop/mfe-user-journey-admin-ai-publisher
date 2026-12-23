@@ -140,7 +140,9 @@ describe('Compact receipt detail', () => {
     const verification = element.querySelectorAll<HTMLButtonElement>(
       '.receipt__step-button'
     )[1];
-    expect(verification.textContent).toContain('Completed');
+    expect(verification.getAttribute('aria-pressed')).toBe('true');
+    expect(verification.textContent).not.toContain('Completed');
+    expect(verification.textContent).toContain('Failed');
     expect(verification.textContent).toContain('Verification failed');
     verification.click();
     harness.detectChanges();

@@ -12,7 +12,7 @@ import { OverviewViewModel } from './overview.view-model';
 
 @Component({
   host: {
-    class: 'ngx-design-system',
+    class: 'ngx-design-system ngx-publisher',
     '[style.--publisher-action-bar-height.px]': 'actionBarHeight()',
   },
   selector: 'ngx-publishing-overview',
@@ -51,30 +51,13 @@ import { OverviewViewModel } from './overview.view-model';
       :host {
         display: block;
         min-width: 0;
-        min-height: calc(100dvh - var(--publisher-toolbar-top, 96px));
-        color: var(--ngx-color-text);
-        background:
-          radial-gradient(
-            circle at 85% 15%,
-            color-mix(
-              in srgb,
-              var(--ngx-color-primary) 8%,
-              transparent
-            ),
-            transparent 28rem
-          ),
-          var(--ngx-color-canvas);
+        min-height: calc(100dvh - var(--publisher-toolbar-top, 72px));
+        background: var(--ngx-color-canvas);
       }
       .overview {
-        width: calc(100% - 2rem);
-        margin: 0 auto;
-        padding-top: 12px;
-      }
-      @media (max-width: 700px) {
-        .overview {
-          width: calc(100% - 2rem);
-          padding-top: 1rem;
-        }
+        width: var(--publisher-width);
+        margin-inline: auto;
+        padding-bottom: 18px;
       }
     `,
   ],

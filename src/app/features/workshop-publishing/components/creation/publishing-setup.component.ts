@@ -8,10 +8,7 @@ import { FormControl } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
-import {
-  NgxButton,
-  NgxPanel,
-} from '@tmdjr/ngx-workshop-design-system';
+import { NgxPanel } from '@tmdjr/ngx-workshop-design-system';
 import { PublishingModelCatalog } from '../../models/publishing.models';
 import { PublishingForm } from '../../forms/publishing-form';
 import { PublishingModelComponent } from './publishing-model.component';
@@ -20,7 +17,6 @@ import { PublishingBriefComponent } from './publishing-brief.component';
 @Component({
   selector: 'ngx-publishing-setup',
   imports: [
-    NgxButton,
     NgxPanel,
     MatButtonModule,
     PublishingModelComponent,
@@ -33,26 +29,24 @@ import { PublishingBriefComponent } from './publishing-brief.component';
     <div class="setup__layout">
       <ngx-panel
         class="setup__workspace"
-        heading="Workshop creation"
-        eyebrow="PUBLISHER / CREATE"
+        heading="Workshop details"
         shape="stepped"
         background="solid"
       >
         <button
           ngxPanelHeader
-          mat-icon-button
+          mat-button
           type="button"
           aria-label="Import workshop draft JSON"
           matTooltip="Import workshop draft JSON"
           [disabled]="locked() || initializing()"
           (click)="importSource.emit()"
         >
-          <mat-icon>file_upload</mat-icon>
+          <mat-icon>file_upload</mat-icon>Import JSON
         </button>
         <button
           ngxPanelActions
           mat-flat-button
-          ngxButton
           type="button"
           [disabled]="
             locked() ||
@@ -65,34 +59,14 @@ import { PublishingBriefComponent } from './publishing-brief.component';
           Generate workshop draft
         </button>
         <div class="setup__authoring">
-          <ngx-panel
-            class="setup__brief"
-            heading="Shape your workshop"
-            eyebrow="WORKSHOP / BRIEF"
-            shape="stepped"
-            background="glass"
-            aria-label="Workshop brief"
-          >
-            <p class="setup__intro">
-              Describe what learners should understand and build. The
-              AI will draft documentation, coding labs and an
-              assessment for you to review.
-            </p>
-            <ngx-publishing-brief
-              [form]="form()"
-              [sections]="sections()"
-              [locked]="locked()"
-              [initializing]="initializing()"
-              (generate)="generate.emit()"
-            />
-          </ngx-panel>
-          <ngx-panel
-            class="setup__model-panel"
-            heading="Choose your AI model"
-            eyebrow="WORKSHOP / MODEL"
-            shape="beveled"
-            background="glass"
-          >
+          <ngx-publishing-brief
+            [form]="form()"
+            [sections]="sections()"
+            [locked]="locked()"
+            [initializing]="initializing()"
+            (generate)="generate.emit()"
+          />
+          <div class="setup__model-panel">
             <ngx-publishing-model
               [model]="model()"
               [catalog]="catalog()"
@@ -102,8 +76,6 @@ import { PublishingBriefComponent } from './publishing-brief.component';
             @if (errors().length) {
               <button
                 mat-button
-                ngxButton
-                surface="outline"
                 type="button"
                 [disabled]="locked() || initializing()"
                 (click)="retry.emit()"
@@ -111,15 +83,13 @@ import { PublishingBriefComponent } from './publishing-brief.component';
                 Retry workshop setup
               </button>
             }
-          </ngx-panel>
+          </div>
         </div>
       </ngx-panel>
       <ngx-panel
         class="setup__guidance"
-        [heading]="
-          hasChecks() ? '' : 'A complete draft. Your final say.'
-        "
-        eyebrow="FROM IDEA TO WORKSHOP"
+        [heading]="hasChecks() ? '' : 'Before you publish'"
+        eyebrow="WHAT HAPPENS NEXT"
         shape="chamfered"
         background="solid"
         aria-label="What happens next"
@@ -128,21 +98,21 @@ import { PublishingBriefComponent } from './publishing-brief.component';
         @if (!hasChecks()) {
           <ol>
             <li>
-              <strong>Set the direction</strong>
+              <strong>Generate the draft</strong>
               <p>
-                Add the topic, audience, prerequisites and a concrete
-                learning outcome.
+                AI writes the lessons, labs and assessment, then
+                checks the draft.
               </p>
             </li>
             <li>
-              <strong>Explore the materials</strong>
+              <strong>Review the materials</strong>
               <p>
                 Read each page, inspect lab instructions and code, and
                 review assessment questions.
               </p>
             </li>
             <li>
-              <strong>Publish with confidence</strong>
+              <strong>Confirm publication</strong>
               <p>
                 Approve the reviewed draft, then check the publication
                 receipt.
@@ -164,18 +134,17 @@ import { PublishingBriefComponent } from './publishing-brief.component';
     }
     .setup__layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
-      gap: var(--ngx-space-4);
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 34%);
+      gap: 24px;
       align-items: start;
     }
     .setup__authoring {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--ngx-space-4);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
       align-items: start;
     }
     .setup__workspace,
-    .setup__brief,
     .setup__model-panel,
     .setup__guidance {
       display: block;
@@ -191,21 +160,18 @@ import { PublishingBriefComponent } from './publishing-brief.component';
     .setup__guidance p {
       color: var(--ngx-color-muted);
       line-height: 1.6;
-      font-size: 0.85rem;
+      font-size: 0.96rem;
     }
     .setup__note {
       border-top: 1px solid var(--ngx-color-border);
       padding-top: 1rem;
     }
-    .setup__intro {
-      color: var(--ngx-color-muted);
-      line-height: 1.7;
-      margin: 0 0 1.5rem;
+    .setup__guidance li::marker {
+      font: 500 1rem var(--ngx-font-mono);
+      color: var(--ngx-color-primary);
     }
-    @media (max-width: 1200px) {
-      .setup__authoring {
-        grid-template-columns: minmax(0, 1fr);
-      }
+    .setup__guidance li {
+      padding-inline-start: 12px;
     }
     @media (max-width: 900px) {
       .setup__layout {

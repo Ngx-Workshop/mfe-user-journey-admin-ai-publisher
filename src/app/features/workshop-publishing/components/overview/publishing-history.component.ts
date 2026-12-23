@@ -1,22 +1,16 @@
 import {
-  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
-  ElementRef,
-  inject,
   input,
   output,
   signal,
-  viewChild,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import type {
   HistoryFilter,
   HistoryRow,
 } from '../../models/history.models';
-import { observeWorkspaceHeight } from '../../utils/panel-body-viewport';
 import { PublishingFiltersComponent } from './publishing-filters.component';
 import { PublishingRequestPanelComponent } from './publishing-request-panel.component';
 
@@ -29,16 +23,14 @@ import { PublishingRequestPanelComponent } from './publishing-request-panel.comp
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div
-      #workspace
-      class="history-layout"
-      [style.height.px]="workspaceHeight()"
-    >
+    <div class="history-layout">
       <ngx-publishing-filters
         [rows]="allRows()"
         [search]="search()"
         [status]="status()"
-        (searchChanged)="searchChanged.emit($event)"
+        (searchChanged)="
+          selectedPane.set(null); searchChanged.emit($event)
+        "
         (statusChanged)="changeStatus($event)"
         (clear)="selectedPane.set(null); clear.emit()"
       />
@@ -111,62 +103,45 @@ import { PublishingRequestPanelComponent } from './publishing-request-panel.comp
       :host {
         display: block;
         min-width: 0;
-        min-height: 0;
       }
       .history-layout {
         display: grid;
-        grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
-        gap: 1rem;
-        min-height: 0;
-      }
-      ngx-publishing-filters {
-        min-height: 0;
-        max-height: 100%;
+        gap: 28px;
+        grid-template-columns: minmax(0, 1fr);
       }
       .request-workspace {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: minmax(0, 1fr);
+        height: clamp(440px, calc(100dvh - 368px), 760px);
         min-width: 0;
-        min-height: 0;
+        grid-template-rows: minmax(0, 1fr);
       }
       .request-workspace--issues {
-        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
-        gap: 1rem;
+        grid-template-columns: minmax(0, 1.55fr) minmax(380px, 1fr);
+        gap: 24px;
       }
       .request-workspace__switch {
         display: none;
       }
-      @media (max-width: 1100px) and (min-width: 901px) {
+      @media (max-width: 960px) {
         .history-layout {
-          grid-template-columns: 260px minmax(0, 1fr);
+          gap: 14px;
         }
-        .request-workspace--issues {
-          grid-template-columns: minmax(0, 1fr) minmax(240px, 1fr);
-          gap: 0.75rem;
-        }
-      }
-      @media (max-width: 900px) {
-        .history-layout {
-          grid-template-columns: minmax(0, 1fr);
-          grid-template-rows: auto minmax(0, 1fr);
-          gap: 0.5rem;
+        .request-workspace {
+          height: max(490px, calc(100dvh - 400px));
         }
         .request-workspace--issues {
           grid-template-columns: minmax(0, 1fr);
           grid-template-rows: auto minmax(0, 1fr);
-          gap: 0.25rem;
+          gap: 14px;
         }
         .request-workspace__switch {
           display: flex;
-          gap: 0.5rem;
+          flex-wrap: wrap;
         }
         .request-workspace__switch button[aria-pressed='true'] {
-          background: var(--ngx-color-surface-high);
-        }
-        .request-workspace--issues > ngx-publishing-request-panel {
-          grid-column: 1;
-          grid-row: 2;
+          background: var(--ngx-color-surface-low);
+          box-shadow: inset 0 -3px var(--ngx-color-primary);
         }
         .request-workspace__panel--hidden {
           display: none;
@@ -205,7 +180,8 @@ export class PublishingHistoryComponent {
     () =>
       this.selectedPane() ??
       (this.status() === 'needs_recovery' ||
-      this.status() === 'unconfirmed'
+      this.status() === 'unconfirmed' ||
+      (!this.requests().length && this.issues().length > 0)
         ? 'issues'
         : 'requests')
   );
@@ -220,23 +196,9 @@ export class PublishingHistoryComponent {
     !this.total()
       ? 'Start a new workshop to create learning materials with AI.'
       : this.issues().length
-        ? 'Requests needing attention are in the Issues panel.'
+        ? 'Requests needing attention are in the Needs attention panel.'
         : 'Try another search or clear your filters.'
   );
-  readonly workspaceHeight = signal(0);
-  private readonly workspace =
-    viewChild.required<ElementRef<HTMLElement>>('workspace');
-  private readonly destroyRef = inject(DestroyRef);
-  constructor() {
-    afterNextRender(() =>
-      this.destroyRef.onDestroy(
-        observeWorkspaceHeight(
-          this.workspace().nativeElement,
-          (height) => this.workspaceHeight.set(height)
-        )
-      )
-    );
-  }
   private isIssue(row: HistoryRow): boolean {
     return (
       row.status === 'needs_recovery' || row.status === 'unconfirmed'

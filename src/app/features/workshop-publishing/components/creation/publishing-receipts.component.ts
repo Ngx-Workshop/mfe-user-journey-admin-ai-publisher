@@ -1,4 +1,3 @@
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import { JsonPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -15,7 +14,6 @@ import { PublishingReceipt } from '../../models/publishing.models';
 @Component({
   selector: 'ngx-publishing-receipts',
   imports: [
-    NgxButton,
     JsonPipe,
     ReactiveFormsModule,
     MatButtonModule,
@@ -36,8 +34,6 @@ import { PublishingReceipt } from '../../models/publishing.models';
           <button
             class="receipts__button"
             mat-flat-button
-            ngxButton
-            surface="outline"
             type="button"
             [disabled]="busy() || initializing()"
             (click)="refresh.emit()"
@@ -50,8 +46,6 @@ import { PublishingReceipt } from '../../models/publishing.models';
               <button
                 class="receipts__button"
                 mat-flat-button
-                ngxButton
-                surface="glass"
                 type="button"
                 [disabled]="busy()"
                 (click)="inspectHistory.emit(run.requestId)"
@@ -66,8 +60,6 @@ import { PublishingReceipt } from '../../models/publishing.models';
               <button
                 class="receipts__button"
                 mat-flat-button
-                ngxButton
-                surface="glass"
                 type="button"
                 [disabled]="busy()"
                 (click)="inspectHistory.emit(id)"
@@ -108,8 +100,6 @@ import { PublishingReceipt } from '../../models/publishing.models';
         <button
           class="receipts__button"
           mat-flat-button
-          ngxButton
-          surface="outline"
           type="button"
           [disabled]="busy()"
           (click)="inspect.emit()"

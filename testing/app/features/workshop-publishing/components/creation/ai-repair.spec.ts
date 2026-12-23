@@ -41,12 +41,20 @@ describe('AI check repair controls', () => {
         { activityId: 'recheck-coverage', label: 'Coverage' },
       ],
     });
+    fixture.componentRef.setInput('compact', true);
     fixture.componentRef.setInput('repairModel', 'selected-model');
     fixture.detectChanges();
     const element: HTMLElement = fixture.nativeElement;
     const buttons = Array.from(
       element.querySelectorAll('button')
     ).filter((button) => button.textContent?.includes('Fix with AI'));
+    expect(
+      fixture.componentInstance.timeline().map((row) => row.id)
+    ).toEqual([
+      'recheck-coverage',
+      'recheck-lab-0-reference',
+      'coverage',
+    ]);
     expect(buttons.length).toBe(1);
     expect(element.textContent).toContain('Model charges may apply');
     expect(element.textContent).toContain('selected-model');

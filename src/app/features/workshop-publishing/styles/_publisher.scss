@@ -1,0 +1,133 @@
+// Shared Material and design system surfaces, scoped to publisher routes and the overlay.
+.ngx-publisher {
+  --publisher-width: min(1352px, calc(100% - clamp(32px, 6vw, 88px)));
+  --publisher-pad: clamp(16px, 1.65vw, 26px);
+  --publisher-edge: var(--ngx-color-outline, var(--ngx-color-border));
+  color: var(--ngx-color-text);
+  font: 400 1rem/1.5 var(--ngx-font-body);
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--ngx-font-heading);
+    font-weight: 400;
+    line-height: 1.23;
+  }
+  a {
+    color: var(--ngx-color-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ngx-color-primary);
+    outline-offset: 2px;
+  }
+  button.mat-mdc-button,
+  button.mat-mdc-unelevated-button {
+    font: 600 0.96rem/1.35 var(--ngx-font-body);
+    min-height: 44px;
+    height: auto;
+    padding: 10px 16px;
+    border-radius: var(--ngx-radius);
+    letter-spacing: normal;
+    &:not(:disabled) {
+      color: var(--ngx-color-primary);
+    }
+  }
+  button.mat-mdc-unelevated-button {
+    min-height: 52px;
+    padding: 13px 24px;
+    &:not(:disabled) {
+      background: var(--ngx-color-primary);
+      color: var(--ngx-color-on-primary);
+    }
+    &:disabled {
+      color: var(--ngx-color-muted);
+      background: var(--ngx-color-surface-low);
+    }
+  }
+  .mat-mdc-form-field {
+    --mat-form-field-outlined-container-shape: var(--ngx-radius);
+    min-width: 0;
+  }
+  .mat-mdc-text-field-wrapper {
+    background: var(--ngx-color-surface);
+    border-radius: var(--ngx-radius);
+  }
+  // Retain NgxPanel slots, measurement and focus order without the legacy frame.
+  ngx-panel > .frame {
+    padding: 0;
+    border: 1px solid var(--ngx-color-border);
+    border-radius: var(--ngx-radius);
+    background: var(--ngx-color-surface);
+    &::before,
+    &::after,
+    .frame-detail,
+    .scan-line {
+      display: none;
+    }
+    > mat-card {
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+      color: inherit;
+      > mat-card-header {
+        margin: 0;
+        gap: 8px;
+        min-height: 76px;
+        padding: 16px var(--publisher-pad);
+        border-bottom: 1px solid var(--ngx-color-border);
+        .mat-mdc-card-header-text:empty {
+          display: none;
+        }
+        .panel__heading {
+          flex: 1 1 125px;
+        }
+        mat-card-subtitle {
+          color: var(--ngx-color-primary);
+          font: 500 0.78rem/1.45 var(--ngx-font-mono);
+          letter-spacing: 0.06em;
+        }
+        mat-card-title {
+          font: 400 clamp(1.25rem, 1.8vw, 1.65rem) / 1.22
+            var(--ngx-font-heading);
+          margin-top: 0;
+          letter-spacing: -0.02em;
+        }
+        mat-card-subtitle + mat-card-title {
+          margin-top: 7px;
+        }
+      }
+      > mat-card-content {
+        padding: var(--publisher-pad);
+        min-width: 0;
+      }
+      > mat-card-actions {
+        border-top: 1px solid var(--ngx-color-border);
+        margin: 0;
+        padding: 16px var(--publisher-pad);
+        min-height: 56px;
+        flex-wrap: wrap;
+      }
+    }
+  }
+  ngx-publishing-request-panel
+    ngx-panel
+    > .frame
+    > mat-card
+    > mat-card-content {
+    padding: 0;
+  }
+  ngx-publishing-checks-panel .checks-panel__actions,
+  ngx-publishing-checks-panel .checks-panel__actions button {
+    width: 100%;
+  }
+}
+[data-ngx-theme^='rewind']
+  .ngx-publisher.ngx-design-system
+  button.mat-mdc-unelevated-button:not(:disabled) {
+  box-shadow: 3px 3px 0 var(--ngx-color-text);
+}

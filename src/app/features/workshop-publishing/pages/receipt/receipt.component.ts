@@ -23,7 +23,7 @@ import { ReceiptViewModel } from './receipt.view-model';
 
 @Component({
   host: {
-    class: 'ngx-design-system',
+    class: 'ngx-design-system ngx-publisher',
     '[style.--receipt-action-height.px]': 'actionBarHeight()',
   },
   selector: 'ngx-publishing-receipt',
@@ -173,28 +173,31 @@ import { ReceiptViewModel } from './receipt.view-model';
       min-width: 0;
       color: var(--ngx-color-text);
       background: var(--ngx-color-canvas);
-      --receipt-toolbar-top: var(--publisher-toolbar-top, 96px);
-      --receipt-sticky-top: calc(
-        var(--receipt-toolbar-top) +
-          var(--receipt-action-height, 70px) + 16px
-      );
+      --receipt-toolbar-top: var(--publisher-toolbar-top, 72px);
+      --receipt-sticky-top: calc(var(--receipt-toolbar-top) + 16px);
       --receipt-available-height: max(
         180px,
-        calc(100dvh - var(--receipt-sticky-top) - 16px)
+        calc(
+          100dvh - var(--receipt-sticky-top) - var(
+              --receipt-action-height,
+              145px
+            ) -
+            16px
+        )
       );
       @include mat.icon-button-density(-3);
     }
     .receipt {
-      width: calc(100% - 2rem);
+      width: var(--publisher-width);
       margin: 0 auto;
       padding: 1rem 0;
     }
     .receipt__workspace {
       display: grid;
-      grid-template-columns: minmax(240px, 300px) minmax(
-          300px,
-          1fr
-        ) minmax(0, 1.4fr);
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr) minmax(
+          0,
+          1.04fr
+        );
       align-items: start;
       gap: 1rem;
       min-height: 0;
@@ -222,7 +225,7 @@ import { ReceiptViewModel } from './receipt.view-model';
     }
     @media (max-width: 1100px) {
       .receipt {
-        width: calc(100% - 1rem);
+        width: var(--publisher-width);
         padding: 0.5rem 0 1rem;
       }
       .receipt__workspace {
@@ -260,7 +263,7 @@ import { ReceiptViewModel } from './receipt.view-model';
     }
     @media (max-width: 720px) {
       :host {
-        --receipt-toolbar-top: var(--publisher-toolbar-top, 76px);
+        --receipt-toolbar-top: var(--publisher-toolbar-top, 72px);
       }
     }
   `,

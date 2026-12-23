@@ -25,18 +25,23 @@ import { PublishingModelCatalog } from '../../models/publishing.models';
           <option value="">Choose an AI model</option>
           @for (option of catalog()?.models ?? []; track option.id) {
             <option [value]="option.id">
-              {{ option.id }} —
-              {{ price(option.inputUsdPerMillion) }} input /
-              {{ price(option.outputUsdPerMillion) }} output per 1M
-              tokens
+              {{ option.id }}
             </option>
           }
         </select>
       </mat-form-field>
+      <div class="model__rates" aria-live="polite">
+        @for (option of catalog()?.models ?? []; track option.id) {
+          @if (option.id === model().value) {
+            {{ price(option.inputUsdPerMillion) }} input /
+            {{ price(option.outputUsdPerMillion) }} output per 1M
+            tokens
+          }
+        }
+      </div>
       <p>
-        Generation includes AI review and may revise the draft once,
-        which can add to the cost. Reference USD rates for standard
-        short-context requests; total cost depends on token usage.
+        AI review may revise the draft once. Total cost depends on
+        token usage.
         <a
           href="https://developers.openai.com/api/docs/pricing"
           target="_blank"
@@ -53,6 +58,15 @@ import { PublishingModelCatalog } from '../../models/publishing.models';
     `
       .model__field {
         width: 100%;
+      }
+      .model__rates {
+        font: 500 0.9rem/1.5 var(--ngx-font-mono);
+        overflow-wrap: anywhere;
+      }
+      p {
+        font-size: 0.92rem;
+        color: var(--ngx-color-muted);
+        margin: 0.6rem 0 0;
       }
       .model__error {
         color: var(--ngx-color-error);

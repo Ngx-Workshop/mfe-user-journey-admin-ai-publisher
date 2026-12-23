@@ -64,3 +64,5 @@ in fa03543. All 113 tests and both deployment/validation workflows pass; see spe
 production handoff for evidence. This supersedes prior local-only status notes.
 
 - [019-static-deployment-cleanup](019-static-deployment-cleanup/spec.md): Static deployment cleanup; helper tests, Actions rollout and live Nginx entrypoints verified.
+
+- [020 AI Publisher themes](020-publisher-themes/spec.md) · [Plan](020-publisher-themes/plan.md) · [Tasks](020-publisher-themes/tasks.md) · [Handoff](020-publisher-themes/handoff.md)

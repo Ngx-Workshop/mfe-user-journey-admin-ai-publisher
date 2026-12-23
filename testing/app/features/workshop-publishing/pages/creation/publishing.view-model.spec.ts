@@ -366,6 +366,15 @@ describe('PublishingViewModel', () => {
     vm.newDraft();
     expect(vm.step()).toBe(0);
   });
+  it('does not describe a blocked review as ready for publication', () => {
+    vm.draft.set(draft);
+    vm.step.set(1);
+    vm.preparation.set(null);
+    expect(vm.status()).toBe('Checks need attention');
+    vm.continueToPublish();
+    expect(vm.step()).toBe(1);
+    expect(vm.reviewed()).toBeFalse();
+  });
   it('names ordered setup operations without an earlier finalizer clearing the next stage', () => {
     const sections = new Subject<undefined>();
     const models = new Subject<undefined>();

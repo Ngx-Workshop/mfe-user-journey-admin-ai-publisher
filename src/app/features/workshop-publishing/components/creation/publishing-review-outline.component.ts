@@ -40,7 +40,7 @@ import type { PreviewSection } from './publishing-review-tabs.component';
     }
     h3 {
       margin: 0 0 0.5rem;
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       color: var(--ngx-color-muted);
     }
     .outline__item {
@@ -53,7 +53,7 @@ import type { PreviewSection } from './publishing-review-tabs.component';
       color: inherit;
       text-align: left;
       font: inherit;
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       cursor: pointer;
       overflow-wrap: anywhere;
     }
@@ -61,8 +61,10 @@ import type { PreviewSection } from './publishing-review-tabs.component';
       min-width: 0;
     }
     .outline__item[aria-current] {
-      background: var(--ngx-color-surface-high);
-      border-color: var(--ngx-color-primary);
+      background: var(--ngx-color-surface-low);
+      color: var(--ngx-color-primary);
+      font-weight: 600;
+      border-radius: var(--ngx-radius);
     }
     button:focus-visible {
       outline: 2px solid var(--ngx-color-primary);

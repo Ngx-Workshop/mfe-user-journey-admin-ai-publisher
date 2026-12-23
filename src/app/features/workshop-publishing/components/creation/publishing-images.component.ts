@@ -1,4 +1,3 @@
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,7 +13,6 @@ import { WorkshopImage } from '../../models/publishing.models';
 @Component({
   selector: 'ngx-publishing-images',
   imports: [
-    NgxButton,
     ReactiveFormsModule,
     MatButtonModule,
     MatFormFieldModule,
@@ -37,8 +35,6 @@ import { WorkshopImage } from '../../models/publishing.models';
       <button
         class="images__button"
         mat-flat-button
-        ngxButton
-        surface="outline"
         type="button"
         [disabled]="locked() || initializing()"
         (click)="browse.emit()"
@@ -84,8 +80,6 @@ import { WorkshopImage } from '../../models/publishing.models';
       <button
         class="images__button"
         mat-flat-button
-        ngxButton
-        surface="outline"
         type="button"
         [disabled]="locked() || initializing() || prompt().invalid"
         (click)="generate.emit()"
@@ -104,8 +98,6 @@ import { WorkshopImage } from '../../models/publishing.models';
         <button
           class="images__button"
           mat-flat-button
-          ngxButton
-          surface="outline"
           type="button"
           [disabled]="locked() || !hasDraft()"
           (click)="apply.emit()"

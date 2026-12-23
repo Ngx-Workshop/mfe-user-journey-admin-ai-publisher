@@ -9,10 +9,7 @@ import {
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import {
-  NgxButton,
-  NgxPanel,
-} from '@tmdjr/ngx-workshop-design-system';
+import { NgxPanel } from '@tmdjr/ngx-workshop-design-system';
 import { PublishingChecksPanelComponent } from '../../components/creation/publishing-checks-panel.component';
 import { PublishingPreparationComponent } from '../../components/shared/publishing-preparation.component';
 import { PublishingRepairReviewComponent } from '../../components/creation/publishing-repair-review.component';
@@ -30,7 +27,6 @@ import { PublishingViewModel } from './publishing.view-model';
     MatButtonModule,
     MatIconModule,
     MatTooltipModule,
-    NgxButton,
     NgxPanel,
     PublishingChecksPanelComponent,
     PublishingPreparationComponent,
@@ -73,14 +69,14 @@ import { PublishingViewModel } from './publishing.view-model';
         >
           <button
             ngxPanelHeader
-            mat-icon-button
+            mat-button
             type="button"
             aria-label="Refine the draft"
             matTooltip="Refine the draft"
             [disabled]="vm.working() || vm.attempted()"
             (click)="refinement.open('refine')"
           >
-            <mat-icon>tune</mat-icon>
+            <mat-icon>tune</mat-icon>Refine draft
           </button>
           @if (vm.draft(); as draft) {
             <ngx-publishing-review
@@ -101,7 +97,6 @@ import { PublishingViewModel } from './publishing.view-model';
             </p>
             <button
               mat-button
-              ngxButton
               type="button"
               [disabled]="vm.working()"
               (click)="refinement.open('refine')"
@@ -132,8 +127,6 @@ import { PublishingViewModel } from './publishing.view-model';
         <button
           publisherChecksActions
           mat-flat-button
-          ngxButton
-          shape="chevron"
           type="button"
           [disabled]="
             !vm.draft() ||
@@ -155,19 +148,16 @@ import { PublishingViewModel } from './publishing.view-model';
     }
     .publisher__review-layout {
       display: grid;
-      grid-template-columns: 260px minmax(0, 1fr) minmax(
-          280px,
-          320px
-        );
+      grid-template-columns: 19% minmax(0, 1fr) minmax(295px, 25.3%);
       grid-template-areas: 'tabs preview checks';
-      margin-top: -1rem;
-      gap: 1rem;
+      margin-top: 0;
+      gap: 20px;
       align-items: start;
     }
     .publisher__preview-column {
       grid-area: preview;
       min-width: 0;
-      padding-top: 1rem;
+      padding-top: 0;
     }
     .publisher__preview {
       min-width: 0;
@@ -195,7 +185,10 @@ import { PublishingViewModel } from './publishing.view-model';
           var(--publisher-action-height, 70px)
       );
       z-index: 2;
-      background: var(--ngx-color-canvas);
+      background: var(--ngx-color-surface);
+      border: 1px solid var(--ngx-color-border);
+      border-radius: var(--ngx-radius);
+      padding: 10px;
     }
     .publisher__checks {
       grid-area: checks;
@@ -211,13 +204,13 @@ import { PublishingViewModel } from './publishing.view-model';
       );
       display: block;
       min-width: 0;
-      margin-top: 1rem;
+      margin-top: 0;
       position: sticky;
       top: calc(
         var(--publisher-sticky-top) +
           var(--publisher-action-height, 70px) + 16px
       );
-      font-size: 0.8rem;
+      font-size: 0.95rem;
     }
     @media (max-width: 1100px) {
       .publisher__review-layout {
@@ -225,16 +218,8 @@ import { PublishingViewModel } from './publishing.view-model';
         grid-template-areas: 'tabs' 'preview' 'checks';
       }
       .publisher__material-tabs {
-        max-height: min(
-          300px,
-          calc(
-            100dvh - var(--publisher-sticky-top) - var(
-                --publisher-action-height,
-                70px
-              ) -
-              16px
-          )
-        );
+        max-height: 300px;
+        position: static;
       }
       .publisher__preview-column {
         padding-top: 0;
@@ -242,6 +227,7 @@ import { PublishingViewModel } from './publishing.view-model';
       .publisher__checks {
         margin-top: 0;
         position: static;
+        height: clamp(500px, 72dvh, 750px);
       }
     }
   `,

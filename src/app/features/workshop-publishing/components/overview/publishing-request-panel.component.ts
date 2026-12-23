@@ -30,12 +30,8 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ngx-panel
-      [heading]="issues() ? 'Issues' : 'Request history'"
-      [eyebrow]="
-        issues() ? 'PUBLISHER / RECOVER' : 'PUBLISHER / REQUESTS'
-      "
-      [shape]="issues() ? 'beveled' : 'stepped'"
-      [background]="issues() ? 'solid' : 'grid'"
+      [heading]="issues() ? 'Needs attention' : 'Request history'"
+      background="solid"
       [tone]="issues() ? 'secondary' : 'primary'"
       [attr.aria-label]="
         issues() ? 'Publishing issues' : 'Request history'
@@ -160,7 +156,7 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
         align-items: center;
         gap: 0.5rem;
         font: var(--ngx-font-label);
-        font-size: 0.7rem;
+        font-size: 0.9rem;
       }
       .request-panel__body {
         display: flex;
@@ -173,7 +169,6 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
         min-height: 0;
         overflow: auto;
         scrollbar-width: thin;
-        border: 1px solid var(--ngx-color-border);
       }
       .request-panel__rows:focus-visible {
         outline: 2px solid var(--ngx-color-primary);
@@ -184,7 +179,7 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
         max-height: 40%;
         overflow: auto;
         color: var(--ngx-color-error);
-        font-size: 0.75rem;
+        font-size: 0.95rem;
       }
       mat-progress-bar {
         flex-shrink: 0;
@@ -192,7 +187,7 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
       .request-panel__empty {
         padding: 1rem;
         text-align: center;
-        font-size: 0.75rem;
+        font-size: 0.95rem;
       }
       .request-panel__empty h3 {
         font-size: 0.85rem;
@@ -200,7 +195,7 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
       .request-panel__hint {
         margin: 0;
         font: var(--ngx-font-label);
-        font-size: 0.65rem;
+        font-size: 0.875rem;
         color: var(--ngx-color-muted);
       }
     `,

@@ -16,7 +16,6 @@ import { observePanelBody } from '../../utils/panel-body-viewport';
   template: `
     <ngx-panel
       heading="Checks"
-      eyebrow="SKILLS AND CHECKS"
       shape="chamfered"
       background="solid"
       aria-label="Skills and checks"

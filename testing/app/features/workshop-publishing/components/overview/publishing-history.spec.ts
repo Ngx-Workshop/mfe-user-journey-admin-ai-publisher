@@ -138,6 +138,23 @@ describe('Publisher receipt workspace', () => {
       .click();
     expect(retry).toHaveBeenCalledTimes(1);
   });
+  it('shows recovery on mobile when only issues match the search', () => {
+    const fixture = create();
+    const element: HTMLElement = fixture.nativeElement;
+    fixture.componentRef.setInput('rows', [rows[2]]);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.activePane()).toBe('issues');
+    const input = element.querySelector<HTMLInputElement>(
+      'input[type=search]'
+    )!;
+    const search = jasmine.createSpy();
+    fixture.componentInstance.searchChanged.subscribe(search);
+    input.value = 'Angular';
+    input.dispatchEvent(new Event('input'));
+    expect(search).toHaveBeenCalledOnceWith('Angular');
+    expect(element.querySelectorAll('select').length).toBe(1);
+  });
+
   it('applies filtered rows to both panels while retaining the issues panel and full summary', () => {
     const fixture = create();
     fixture.componentRef.setInput('rows', [rows[0]]);

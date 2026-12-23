@@ -5,12 +5,11 @@ import {
   output,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import { WorkshopDraft } from '../../models/publishing.models';
 
 @Component({
   selector: 'ngx-publishing-confirmation',
-  imports: [MatButtonModule, NgxButton],
+  imports: [MatButtonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="confirmation" aria-label="Publication checkpoint">
@@ -36,15 +35,13 @@ import { WorkshopDraft } from '../../models/publishing.models';
         labs must pass verification first.
       </p>
       <p class="confirmation__note">
-        When publishing finishes, the receipt detail page will open
-        to show which resources were published.
+        When publishing finishes, the receipt detail page will open to
+        show which resources were published.
       </p>
       @if (showActions()) {
         <div class="confirmation__actions">
           <button
             mat-button
-            ngxButton
-            surface="outline"
             type="button"
             [disabled]="locked()"
             (click)="back.emit()"
@@ -53,8 +50,6 @@ import { WorkshopDraft } from '../../models/publishing.models';
           </button>
           <button
             mat-flat-button
-            ngxButton
-            shape="chevron"
             type="button"
             [disabled]="locked() || !reviewed()"
             (click)="publish.emit()"
@@ -90,7 +85,8 @@ import { WorkshopDraft } from '../../models/publishing.models';
     .confirmation__counts > div {
       border: 1px solid var(--ngx-color-border);
       padding: 1rem;
-      background: var(--ngx-color-surface);
+      background: var(--ngx-color-surface-low);
+      border-radius: var(--ngx-radius);
     }
     dt {
       color: var(--ngx-color-muted);

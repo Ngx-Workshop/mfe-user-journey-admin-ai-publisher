@@ -25,12 +25,16 @@ export type ReceiptStepResult = PublishingReceipt['steps'][number] & {
   template: `
     <div class="step-result__heading">
       <h2>{{ step().label }}</h2>
-      <ngx-inline-status
-        [label]="
-          step().status === 'complete' ? 'Completed' : 'Pending'
-        "
-        [tone]="step().status === 'complete' ? 'success' : 'neutral'"
-      />
+      @if (!step().verification) {
+        <ngx-inline-status
+          [label]="
+            step().status === 'complete' ? 'Completed' : 'Pending'
+          "
+          [tone]="
+            step().status === 'complete' ? 'success' : 'neutral'
+          "
+        />
+      }
       @if (step().verification; as verification) {
         <ngx-inline-status
           [label]="

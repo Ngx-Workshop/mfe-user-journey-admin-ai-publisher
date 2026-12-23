@@ -21,6 +21,9 @@ import type { HistoryStatus } from '../../models/history.models';
     `
       :host {
         display: inline-block;
+        padding: 4px 9px;
+        background: var(--ngx-color-surface-low);
+        border-radius: var(--ngx-radius);
       }
     `,
   ],

@@ -463,3 +463,7 @@ work settles, then navigates once to the sibling requests/{requestId} route. The
 store and scoped VM retain their data responsibilities; routing stays in the page.
 The receipt page reads the run independently. Pending work and missing/mismatched
 receipts do not redirect. See spec 011 handoff for routed verification.
+
+## Themed publisher · December 2026
+
+[020 Publisher themes](../specs/020-publisher-themes/spec.md) replaces the decorative shell inside the remote. PublishingActionsComponent loads the shared styles for all three routed pages. The selectors are scoped to the publisher and its projected refinement dialog. The common theme adapts NgxPanel and Material controls to the shell tokens. Check the card header, content, footer and measured panel heights when upgrading the design system. The catalog uses one responsive filter form. The receipt initially selects a failed verification if one is present. The original receipt status and step counts remain server-owned.

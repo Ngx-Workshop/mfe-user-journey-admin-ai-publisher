@@ -65,15 +65,14 @@ import { PublishingForm } from '../../forms/publishing-form';
         <textarea
           matInput
           formControlName="brief"
-          rows="5"
+          rows="6"
           required
           [readonly]="locked()"
           placeholder="Example: Teach Angular signals to TypeScript developers. Build a counter, explain computed values and effects, and include a hands-on lab."
         ></textarea>
         <mat-hint
-          >Describe the topic, audience, prerequisites and learning
-          objectives. Include a practical example and any constraints,
-          such as duration or technologies to use.</mat-hint
+          >Include the audience, prerequisites and a practical
+          learning outcome.</mat-hint
         >
       </mat-form-field>
     </form>
@@ -84,14 +83,14 @@ import { PublishingForm } from '../../forms/publishing-form';
         width: 100%;
       }
       .brief__prompt {
-        margin-bottom: 1rem;
+        margin-bottom: 0.75rem;
       }
       .brief__fields {
         display: grid;
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: minmax(0, 2fr) minmax(92px, 1fr);
         gap: 1rem;
       }
-      @media (max-width: 600px) {
+      @media (max-width: 365px) {
         .brief__fields {
           grid-template-columns: 1fr;
         }

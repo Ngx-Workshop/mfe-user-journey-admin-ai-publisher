@@ -168,15 +168,15 @@ describe('Workshop creation workspace', () => {
       )
     ).not.toBeNull();
     expect(button('New workshop')).toBeUndefined();
-    expect(button('Request history').getAttribute('shape')).toBe(
-      'chevron'
-    );
     expect(button('Request history').textContent).toContain(
-      'arrow_forward'
+      'arrow_back'
+    );
+    expect(button('Import JSON').getAttribute('aria-label')).toBe(
+      'Import workshop draft JSON'
     );
     expect(
       element.querySelector('.setup__guidance')?.textContent
-    ).toContain('A complete draft. Your final say.');
+    ).toContain('Before you publish');
     expect(
       element.querySelector('.setup__model-panel select')
     ).not.toBeNull();
@@ -249,7 +249,7 @@ describe('Workshop creation workspace', () => {
     ).not.toBeNull();
     expect(
       element.querySelector('.setup__guidance')?.textContent
-    ).not.toContain('A complete draft. Your final say.');
+    ).not.toContain('Before you publish');
     expect(element.textContent).not.toContain(
       'Return to draft review'
     );
@@ -434,12 +434,12 @@ describe('Workshop creation workspace', () => {
     expect(
       publication.querySelector('ngx-publishing-preparation')
     ).toBeNull();
-    expect(publication.getAttribute('data-background')).toBe('glass');
+    expect(publication.getAttribute('data-background')).toBe('solid');
     expect(
       element.querySelector(
         '.publisher__publication-layout > ngx-background'
       )
-    ).not.toBeNull();
+    ).toBeNull();
     expect(
       button('Publish reviewed workshop').closest('mat-card-actions')
     ).not.toBeNull();

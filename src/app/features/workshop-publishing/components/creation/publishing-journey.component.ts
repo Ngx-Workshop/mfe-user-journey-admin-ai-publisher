@@ -38,59 +38,55 @@ import {
     .journey {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.35rem;
+      gap: 4px;
     }
     .journey__phase {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.65rem;
+      gap: 12px;
+      min-height: 68px;
+      padding: 10px;
       text-align: left;
-      font: 0.8rem var(--ngx-font-body);
+      font: 1rem/1.3 var(--ngx-font-body);
       color: var(--ngx-color-muted);
-      border: 1px solid var(--ngx-color-border);
-      background: var(--ngx-color-surface);
+      background: none;
+      border: 0;
+      border-bottom: 3px solid transparent;
       cursor: pointer;
       min-width: 0;
     }
     .journey__number {
-      font: 0.9rem var(--ngx-font-mono);
-      color: var(--ngx-color-primary);
-    }
-    strong,
-    small {
-      display: block;
-    }
-    small {
-      margin-top: 0.15rem;
-      font-size: 0.65rem;
+      display: grid;
+      place-items: center;
+      min-width: 32px;
+      height: 32px;
+      background: var(--ngx-color-surface-low);
+      border-radius: var(--ngx-radius);
+      font: 0.875rem var(--ngx-font-mono);
     }
     .journey__phase--active {
-      border-color: var(--ngx-color-primary);
-      background: var(--ngx-color-surface-high);
-      color: var(--ngx-color-text);
+      color: var(--ngx-color-primary);
+      border-color: currentColor;
+    }
+    small {
+      display: none;
     }
     .journey__phase:disabled {
       cursor: default;
     }
-    .journey__phase:disabled:not(.journey__phase--active) {
-      opacity: 0.55;
-    }
     button:focus-visible {
-      outline: 2px solid var(--ngx-color-primary);
-      outline-offset: 3px;
+      outline-offset: -3px;
     }
-    @media (max-width: 650px) {
-      .journey {
-        gap: 0.4rem;
-      }
+    @media (max-width: 820px) {
       .journey__phase {
-        padding: 0.5rem 0.4rem;
-        gap: 0.4rem;
+        flex-direction: column;
+        text-align: center;
         font-size: 0.8rem;
+        padding: 6px 2px;
+        gap: 5px;
       }
-      small {
-        display: none;
+      .journey__number {
+        height: 25px;
       }
     }
   `,

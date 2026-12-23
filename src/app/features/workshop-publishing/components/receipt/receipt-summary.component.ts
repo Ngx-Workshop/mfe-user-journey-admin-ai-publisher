@@ -56,9 +56,9 @@ import { ReceiptStepResult } from './receipt-step-result.component';
           <div class="receipt__verification-warning" role="status">
             <h2>Coding lab verification failed</h2>
             <p>
-              Completed steps count finished operations, not passing
-              tests. Review the failed verification results and fix
-              the coding lab before continuing.
+              The publishing operation finished, but the lab failed
+              verification. Review the results and fix the lab before
+              retrying.
             </p>
             @for (
               failed of failedVerifications();
@@ -102,20 +102,20 @@ import { ReceiptStepResult } from './receipt-step-result.component';
       min-width: 0;
     }
     .receipt__summary {
-      font-size: 0.75rem;
+      font-size: 0.96rem;
       line-height: 1.6;
     }
     .receipt__summary h2 {
       margin: 1rem 0 0.25rem;
       color: var(--ngx-color-text);
-      font: 600 0.7rem/1.5 var(--ngx-font-mono);
+      font: 600 0.9rem/1.5 var(--ngx-font-mono);
     }
     .receipt__summary p {
       margin: 0.25rem 0 0.75rem;
       overflow-wrap: anywhere;
     }
     .receipt__id {
-      font: 600 0.75rem/1.5 var(--ngx-font-mono);
+      font: 500 0.875rem/1.5 var(--ngx-font-mono);
       color: var(--ngx-color-text);
     }
     .receipt__recovery {
@@ -125,8 +125,15 @@ import { ReceiptStepResult } from './receipt-step-result.component';
       color: var(--ngx-color-error);
     }
     .receipt__verification-warning {
-      border-left: 2px solid var(--ngx-color-error);
-      padding-left: 0.75rem;
+      background: var(--ngx-color-surface-low);
+      border-radius: var(--ngx-radius);
+      border-left: 4px solid var(--ngx-color-error);
+      padding: 16px;
+    }
+    .receipt__verification-warning h2 {
+      font: 600 1.1rem/1.35 var(--ngx-font-body);
+      color: var(--ngx-color-error);
+      margin-top: 0;
     }
     .receipt__verification-warning a {
       display: block;

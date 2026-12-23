@@ -5,8 +5,6 @@ import {
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import {
-  NgxBackground,
-  NgxButton,
   NgxEntrance,
   NgxPanel,
 } from '@tmdjr/ngx-workshop-design-system';
@@ -18,8 +16,6 @@ import { PublishingViewModel } from './publishing.view-model';
   selector: 'ngx-publishing-publication-step',
   imports: [
     MatButtonModule,
-    NgxBackground,
-    NgxButton,
     NgxEntrance,
     NgxPanel,
     PublishingConfirmationComponent,
@@ -28,13 +24,12 @@ import { PublishingViewModel } from './publishing.view-model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="publisher__publication-layout">
-      <ngx-background placement="viewport" />
       <ngx-panel
         class="publisher__publication"
         heading="Publish and confirm"
         eyebrow="PUBLISHER / CREATE"
         shape="stepped"
-        background="glass"
+        background="solid"
         ngxEntrance="fade"
       >
         @if (vm.draft(); as draft) {
@@ -62,8 +57,6 @@ import { PublishingViewModel } from './publishing.view-model';
         <div ngxPanelActions class="publisher__publication-actions">
           <button
             mat-button
-            ngxButton
-            surface="outline"
             type="button"
             [disabled]="
               vm.working() || vm.initializing() || vm.attempted()
@@ -74,8 +67,6 @@ import { PublishingViewModel } from './publishing.view-model';
           </button>
           <button
             mat-flat-button
-            ngxButton
-            shape="chevron"
             type="button"
             [disabled]="
               !vm.draft() ||
@@ -103,7 +94,7 @@ import { PublishingViewModel } from './publishing.view-model';
       isolation: isolate;
       box-sizing: border-box;
       width: 100%;
-      max-width: 765px;
+      max-width: 896px;
       min-width: 0;
       margin-inline: auto;
     }

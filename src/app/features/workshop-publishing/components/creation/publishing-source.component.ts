@@ -1,5 +1,4 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,7 +13,6 @@ import { MatInputModule } from '@angular/material/input';
 @Component({
   selector: 'ngx-publishing-source',
   imports: [
-    NgxButton,
     NgTemplateOutlet,
     ReactiveFormsModule,
     MatButtonModule,
@@ -50,8 +48,6 @@ import { MatInputModule } from '@angular/material/input';
       </mat-form-field>
       <button
         mat-flat-button
-        ngxButton
-        surface="outline"
         type="button"
         [disabled]="locked()"
         (click)="validate.emit()"

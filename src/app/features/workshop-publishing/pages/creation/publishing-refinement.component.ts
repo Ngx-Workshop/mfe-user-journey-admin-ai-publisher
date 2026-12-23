@@ -15,7 +15,6 @@ import {
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import { PublishingImagesComponent } from '../../components/creation/publishing-images.component';
 import { PublishingSourceComponent } from '../../components/creation/publishing-source.component';
 import { PublishingProgressComponent } from '../../components/creation/publishing-progress.component';
@@ -67,11 +66,10 @@ export class PublishingRefinement {
 
 @Component({
   selector: 'ngx-publishing-refinement',
-  host: { class: 'ngx-design-system' },
+  host: { class: 'ngx-design-system ngx-publisher' },
   imports: [
     MatButtonModule,
     MatDialogModule,
-    NgxButton,
     PublishingImagesComponent,
     PublishingSourceComponent,
     PublishingProgressComponent,
@@ -130,7 +128,6 @@ export class PublishingRefinement {
     <mat-dialog-actions align="end">
       <button
         mat-button
-        ngxButton
         type="button"
         [disabled]="vm.working()"
         (click)="close()"

@@ -7,50 +7,41 @@ import {
   input,
   output,
   viewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import {
-  NgxActionBar,
-  NgxButton,
-  NgxInlineStatus,
-} from '@tmdjr/ngx-workshop-design-system';
+import { NgxInlineStatus } from '@tmdjr/ngx-workshop-design-system';
 
 @Component({
   selector: 'ngx-publishing-actions',
-  imports: [
-    NgTemplateOutlet,
-    NgxActionBar,
-    NgxButton,
-    NgxInlineStatus,
-    MatButton,
-    MatIcon,
-  ],
+  encapsulation: ViewEncapsulation.None,
+  imports: [NgTemplateOutlet, NgxInlineStatus, MatButton, MatIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (journeyHeading()) {
-    <header
-      #journeyBar
-      class="publisher-actions__bar"
-      aria-label="Workshop publishing actions"
-    >
-      <ng-content select="[publisherJourney]" />
-      <ng-container [ngTemplateOutlet]="statusIndicator" />
-      <div class="publisher-actions__buttons">
-        <ng-container [ngTemplateOutlet]="buttons" />
-      </div>
-    </header>
+      <header
+        #journeyBar
+        class="publisher-actions__bar"
+        aria-label="Workshop publishing actions"
+      >
+        <ng-content select="[publisherJourney]" />
+        <ng-container [ngTemplateOutlet]="statusIndicator" />
+        <div class="publisher-actions__buttons">
+          <ng-container [ngTemplateOutlet]="buttons" />
+        </div>
+      </header>
     } @else {
-    <ngx-action-bar
-      [heading]="heading()"
-      (heightChange)="heightChange.emit($event)"
-    >
-      <ng-container
-        ngxActionBarIndicators
-        [ngTemplateOutlet]="statusIndicator"
-      />
-      <ng-container [ngTemplateOutlet]="buttons" />
-    </ngx-action-bar>
+      <header #journeyBar class="publisher-actions__heading">
+        <div>
+          <p>
+            Publisher &nbsp; / &nbsp;
+            {{ showCreate() ? 'Workshops' : 'AI Publisher' }}
+          </p>
+          <h1>{{ heading() }}</h1>
+        </div>
+        <ng-container [ngTemplateOutlet]="buttons" />
+      </header>
     }
     <ng-template #statusIndicator>
       <ngx-inline-status
@@ -64,69 +55,107 @@ import {
     </ng-template>
     <ng-template #buttons>
       @if (showBack()) {
-      <button
-        mat-flat-button
-        ngxButton
-        shape="chevron"
-        surface="glass"
-        type="button"
-        [disabled]="disabled()"
-        (click)="back.emit()"
-      >
-        <mat-icon aria-hidden="true">arrow_forward</mat-icon>Request
-        history
-      </button>
-      } @if (showCreate()) {
-      <button
-        mat-flat-button
-        ngxButton
-        shape="chevron"
-        surface="outline"
-        type="button"
-        [disabled]="disabled()"
-        (click)="createWorkshop.emit()"
-      >
-        <mat-icon aria-hidden="true">add</mat-icon>New workshop
-      </button>
+        <button
+          mat-button
+          type="button"
+          [disabled]="disabled()"
+          (click)="back.emit()"
+        >
+          <mat-icon aria-hidden="true">arrow_back</mat-icon>Request
+          history
+        </button>
+      }
+      @if (showCreate()) {
+        <button
+          mat-flat-button
+          type="button"
+          [disabled]="disabled()"
+          (click)="createWorkshop.emit()"
+        >
+          <mat-icon aria-hidden="true">add</mat-icon>New workshop
+        </button>
       }
     </ng-template>
   `,
   styles: [
     `
-      :host {
-        display: contents;
-        --ngx-action-bar-top: var(--publisher-toolbar-top, 96px);
-      }
-      .publisher-actions__bar {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: var(--ngx-space-4);
-        position: sticky;
-        top: var(--ngx-action-bar-top);
-        z-index: var(--ngx-action-bar-z-index, 10);
-        box-sizing: border-box;
-        min-height: 56px;
-        width: 100%;
-        padding: 0.5rem 1rem;
-        border-bottom: 1px solid var(--ngx-color-border);
-        background: var(--ngx-color-canvas);
-        color: var(--ngx-color-text);
-      }
-      .publisher-actions__buttons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--ngx-space-2);
-        margin-inline-start: auto;
-      }
-      @media (max-width: 720px) {
-        :host {
-          --ngx-action-bar-top: var(--publisher-toolbar-top, 76px);
+      @use '../../styles/publisher';
+    `,
+    `
+      ngx-publishing-actions {
+        display: block;
+        padding-block-start: 22px;
+        width: var(--publisher-width);
+        margin-inline: auto;
+        &:has(.publisher-actions__bar) {
+          position: sticky;
+          top: var(--publisher-toolbar-top, 72px);
+          z-index: 5;
+          background: var(--ngx-color-canvas);
+          padding-block: 12px;
         }
-      }
-      @media (min-width: 900px) and (max-width: 1024px) {
-        :host {
-          --ngx-action-bar-top: var(--publisher-toolbar-top, 52px);
+        .publisher-actions__heading,
+        .publisher-actions__bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
+        }
+        .publisher-actions__heading {
+          padding: 10px 0 26px;
+        }
+        .publisher-actions__heading p {
+          font: 500 0.8125rem/1.5 var(--ngx-font-mono);
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--ngx-color-primary);
+          margin: 0 0 10px;
+        }
+        .publisher-actions__heading h1 {
+          font: 400 clamp(2rem, 3.3vw, 3rem) / 1.15
+            var(--ngx-font-heading);
+          margin: 0;
+          letter-spacing: -0.025em;
+        }
+        .publisher-actions__bar {
+          padding: 0 16px;
+          border: 1px solid var(--ngx-color-border);
+          border-radius: var(--ngx-radius);
+          background: var(--ngx-color-surface);
+        }
+        ngx-publishing-journey {
+          flex: 1 1 55%;
+          min-width: 0;
+        }
+        ngx-inline-status {
+          max-width: 215px;
+        }
+        @media (max-width: 1100px) {
+          .publisher-actions__bar {
+            gap: 6px;
+          }
+          ngx-inline-status {
+            display: none;
+          }
+        }
+        @media (max-width: 820px) {
+          &:has(.publisher-actions__bar) {
+            position: static;
+          }
+          .publisher-actions__bar {
+            padding: 6px 4px;
+            gap: 0;
+          }
+          ngx-publishing-journey {
+            flex-basis: 100%;
+          }
+          .publisher-actions__buttons {
+            margin-inline-start: auto;
+          }
+          .publisher-actions__heading {
+            padding: 0 0 22px;
+          }
         }
       }
     `,

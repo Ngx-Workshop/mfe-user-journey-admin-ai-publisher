@@ -13,7 +13,6 @@ import {
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import { PublishingActionsComponent } from '../../components/shared/publishing-actions.component';
 import { PublishingJourneyComponent } from '../../components/creation/publishing-journey.component';
 import { PublishingProgressComponent } from '../../components/creation/publishing-progress.component';
@@ -27,13 +26,12 @@ import { PublishingViewModel } from './publishing.view-model';
 
 @Component({
   host: {
-    class: 'ngx-design-system',
+    class: 'ngx-design-system ngx-publisher',
     '[style.--publisher-action-height.px]': 'actionBarHeight()',
   },
   selector: 'ngx-workshop-publishing',
   imports: [
     MatButtonModule,
-    NgxButton,
     PublishingActionsComponent,
     PublishingJourneyComponent,
     PublishingProgressComponent,
@@ -94,7 +92,6 @@ import { PublishingViewModel } from './publishing.view-model';
           {{ vm.saveError() }}
           <button
             mat-button
-            ngxButton
             type="button"
             [disabled]="vm.working()"
             (click)="vm.retrySave()"
@@ -145,14 +142,14 @@ import { PublishingViewModel } from './publishing.view-model';
   `,
   styles: `
     :host {
-      --publisher-sticky-top: var(--publisher-toolbar-top, 96px);
+      --publisher-sticky-top: var(--publisher-toolbar-top, 72px);
       display: block;
       min-height: calc(100dvh - var(--publisher-sticky-top));
       color: var(--ngx-color-text);
       background: var(--ngx-color-canvas);
     }
     .publisher {
-      width: calc(100% - 2rem);
+      width: var(--publisher-width);
       margin: 0 auto;
       padding: 1rem 0 2rem;
       scroll-margin-top: calc(
@@ -161,20 +158,17 @@ import { PublishingViewModel } from './publishing.view-model';
       );
     }
     .publisher__title {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+      font: 400 clamp(1.8rem, 2.6vw, 2.4rem) / 1.2
+        var(--ngx-font-heading);
+      margin: 0 0 1.35rem;
+      letter-spacing: -0.025em;
     }
     .publisher__title:focus {
       outline: none;
     }
     .publisher__saved {
-      margin: 0 0 1rem;
+      margin: -0.6rem 0 1.5rem;
+      font-size: 0.95rem;
       color: var(--ngx-color-muted);
     }
     .publisher__error {
@@ -194,7 +188,7 @@ import { PublishingViewModel } from './publishing.view-model';
     }
     @media (max-width: 720px) {
       :host {
-        --publisher-sticky-top: var(--publisher-toolbar-top, 76px);
+        --publisher-sticky-top: var(--publisher-toolbar-top, 72px);
       }
     }
   `,

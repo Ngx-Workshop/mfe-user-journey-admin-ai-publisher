@@ -43,10 +43,18 @@ import { ReceiptStepResult } from './receipt-step-result.component';
             </span>
             <ngx-inline-status
               [label]="
-                step.status === 'complete' ? 'Completed' : 'Pending'
+                step.verification?.passed === false
+                  ? 'Failed'
+                  : step.status === 'complete'
+                    ? 'Completed'
+                    : 'Pending'
               "
               [tone]="
-                step.status === 'complete' ? 'success' : 'neutral'
+                step.verification?.passed === false
+                  ? 'error'
+                  : step.status === 'complete'
+                    ? 'success'
+                    : 'neutral'
               "
             />
             <mat-icon aria-hidden="true">chevron_right</mat-icon>
@@ -75,7 +83,7 @@ import { ReceiptStepResult } from './receipt-step-result.component';
       border: 1px solid var(--ngx-color-border);
     }
     .receipt__step {
-      background: var(--ngx-color-surface-low);
+      background: var(--ngx-color-surface);
       border-bottom: 1px solid var(--ngx-color-border);
     }
     .receipt__step-button {
@@ -85,18 +93,18 @@ import { ReceiptStepResult } from './receipt-step-result.component';
       align-items: center;
       box-sizing: border-box;
       width: 100%;
-      min-height: 48px;
+      min-height: 62px;
       padding: 6px 8px;
       border: 0;
       background: transparent;
       color: var(--ngx-color-text);
       text-align: left;
       cursor: pointer;
-      font: 500 0.7rem/1.5 var(--ngx-font-mono);
+      font: 600 0.92rem/1.4 var(--ngx-font-body);
     }
     .receipt__step-button:hover,
     .receipt__step-button[aria-pressed='true'] {
-      background: var(--ngx-color-surface-high);
+      background: var(--ngx-color-surface-low);
     }
     .receipt__step-button[aria-pressed='true'] {
       box-shadow: inset 3px 0 var(--ngx-color-primary);
@@ -120,7 +128,7 @@ import { ReceiptStepResult } from './receipt-step-result.component';
     }
     .receipt__verification-label {
       display: block;
-      font-size: 0.65rem;
+      font-size: 0.85rem;
       color: var(--ngx-color-success);
     }
     .receipt__verification-label--failed {

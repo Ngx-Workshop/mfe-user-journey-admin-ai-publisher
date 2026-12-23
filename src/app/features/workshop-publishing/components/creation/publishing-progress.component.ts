@@ -56,6 +56,9 @@ import {
   `,
   styles: `
     .progress {
+      max-width: 830px;
+      margin: clamp(1.25rem, 6vw, 5rem) auto;
+      border-radius: var(--ngx-radius);
       padding: clamp(1rem, 3vw, 2rem);
       border: 1px solid var(--ngx-color-border);
       background: var(--ngx-color-surface);
@@ -68,7 +71,7 @@ import {
     }
     h2 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.75rem;
     }
     p,
     small {
@@ -140,7 +143,7 @@ export class PublishingProgressComponent {
   readonly description = computed(() => {
     switch (this.operation()) {
       case 'generate':
-        return 'Authoring, checks and any bounded revision run on the server. This may take a few minutes.';
+        return 'The AI is writing and checking your workshop. This may take a few minutes.';
       case 'repair':
         return 'Making one targeted revision, then rerunning checks and AI review. The previous draft is preserved; nothing is published.';
       case 'validate':

@@ -8,7 +8,6 @@ import {
   model,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import { previewBlock } from '../../utils/publishing-preview';
 import { WorkshopDraft } from '../../models/publishing.models';
 import { PublishingReviewOutlineComponent } from './publishing-review-outline.component';
@@ -26,7 +25,6 @@ import {
   imports: [
     PublishingReviewTabsComponent,
     PublishingReviewOutlineComponent,
-    NgxButton,
     MatButtonModule,
     PublishingDocumentPreviewComponent,
     PublishingLabPreviewComponent,
@@ -36,13 +34,11 @@ import {
   template: `
     <article class="review">
       <header class="review__header">
-        <div class="review__image">
-          @if (image(); as cover) {
+        @if (image(); as cover) {
+          <div class="review__image">
             <img [src]="cover.url" [alt]="cover.alt" />
-          } @else {
-            <span>No workshop image</span>
-          }
-        </div>
+          </div>
+        }
         <div class="review__info">
           @if (showIdentity()) {
             <p class="review__eyebrow">
@@ -122,7 +118,6 @@ import {
         </p>
         <button
           mat-flat-button
-          ngxButton
           type="button"
           [disabled]="locked()"
           (click)="publish.emit()"
@@ -143,6 +138,9 @@ import {
       grid-template-columns: minmax(150px, 28%) minmax(0, 1fr);
       align-items: center;
       gap: 1.5rem;
+    }
+    .review__header:not(:has(.review__image)) {
+      grid-template-columns: minmax(0, 1fr);
     }
     .review__image {
       aspect-ratio: 16 / 10;
@@ -184,15 +182,16 @@ import {
     .review__workspace {
       display: grid;
       grid-template-columns: minmax(150px, 190px) minmax(0, 1fr);
-      border: 1px solid var(--ngx-color-border);
+      border-top: 1px solid var(--ngx-color-border);
     }
     .review__workspace--assessment {
       grid-template-columns: minmax(0, 1fr);
     }
     .review__preview {
       min-width: 0;
-      padding: clamp(1rem, 3vw, 2rem);
-      background: var(--ngx-color-canvas);
+      padding: 1.5rem 0 0;
+      overflow-wrap: anywhere;
+      overflow-x: auto;
     }
     button:focus-visible,
     .review__preview:focus-visible {

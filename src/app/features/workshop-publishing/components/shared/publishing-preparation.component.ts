@@ -7,7 +7,6 @@ import {
   output,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 import {
   PreparationReport,
   PreparationRepairOptions,
@@ -19,7 +18,7 @@ import {
     '[class.preparation--compact]': 'compact()',
     '[class.preparation--embedded]': 'embedded()',
   },
-  imports: [MatButtonModule, NgxButton, PreparationActivityComponent],
+  imports: [MatButtonModule, PreparationActivityComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
@@ -56,11 +55,7 @@ import {
       }
       <details
         class="preparation__log"
-        [open]="
-          compact() ||
-          report().status === 'running' ||
-          !report().ready
-        "
+        [open]="report().status === 'running' || !report().ready"
       >
         <summary>
           Inspect skill and check activity ({{
@@ -69,7 +64,7 @@ import {
           steps)
         </summary>
         <ol class="preparation__timeline">
-          @for (activity of report().activities; track activity.id) {
+          @for (activity of timeline(); track activity.id) {
             <li
               ngxPreparationActivity
               [activity]="activity"
@@ -94,13 +89,7 @@ import {
         Preparation ID: {{ report().preparationId }}
       </p>
       @if (!locked() && report().status === 'running') {
-        <button
-          mat-button
-          ngxButton
-          surface="outline"
-          type="button"
-          (click)="resume.emit()"
-        >
+        <button mat-button type="button" (click)="resume.emit()">
           Resume check progress
         </button>
       }
@@ -163,7 +152,18 @@ import {
     }
     .preparation__meta {
       color: var(--ngx-color-muted);
-      font-size: 0.8rem;
+      font-size: 0.88rem;
+    }
+    .preparation__log summary {
+      cursor: pointer;
+      color: var(--ngx-color-primary);
+      font-weight: 600;
+      padding: 12px 0;
+    }
+    .preparation__summary {
+      background: var(--ngx-color-surface-low);
+      border-radius: var(--ngx-radius);
+      padding: 8px 12px;
     }
     .preparation__timeline {
       list-style: none;
@@ -197,9 +197,9 @@ export class PublishingPreparationComponent {
     const options = this.repairOptions();
     return new Set(
       report.status === 'complete' &&
-        !report.ready &&
-        options?.preparationId === report.preparationId &&
-        options.draftHash === report.draftHash
+      !report.ready &&
+      options?.preparationId === report.preparationId &&
+      options.draftHash === report.draftHash
         ? options.activities.map((row) => row.activityId)
         : []
     );
@@ -223,6 +223,18 @@ export class PublishingPreparationComponent {
     return rows.some((row) => row.id.startsWith('recheck-'))
       ? rows.filter((row) => row.id.startsWith('recheck-'))
       : rows;
+  });
+  // Surface unresolved checks before the full log while preserving order within each group.
+  readonly timeline = computed(() => {
+    const { activities, ready } = this.report();
+    if (!this.compact() || ready) return activities;
+    const failures = new Set(
+      this.latest().filter((activity) => activity.status === 'failed')
+    );
+    return [
+      ...activities.filter((activity) => failures.has(activity)),
+      ...activities.filter((activity) => !failures.has(activity)),
+    ];
   });
   readonly passed = computed(
     () =>

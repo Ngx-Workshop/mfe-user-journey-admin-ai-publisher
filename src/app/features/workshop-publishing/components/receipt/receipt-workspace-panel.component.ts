@@ -23,7 +23,6 @@ import { observePanelBody } from '../../utils/panel-body-viewport';
   template: `
     <ngx-panel
       [heading]="heading()"
-      [eyebrow]="eyebrow()"
       [shape]="shape()"
       [background]="background()"
     >
@@ -80,7 +79,7 @@ import { observePanelBody } from '../../utils/panel-body-viewport';
       .receipt-panel__footer {
         min-width: 0;
         font: var(--ngx-font-label);
-        font-size: 0.65rem;
+        font-size: 0.86rem;
         color: var(--ngx-color-muted);
       }
     `,

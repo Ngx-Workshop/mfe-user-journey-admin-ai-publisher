@@ -127,9 +127,9 @@ describe('Workshop preview and activity', () => {
     );
     fixture.componentRef.setInput('draft', draft);
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain(
-      'No workshop image'
-    );
+    expect(
+      fixture.nativeElement.querySelector('.review__image')
+    ).toBeNull();
     fixture.componentRef.setInput('draft', {
       ...draft,
       pages: [

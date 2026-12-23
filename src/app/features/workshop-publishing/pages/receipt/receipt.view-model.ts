@@ -78,9 +78,16 @@ export class ReceiptViewModel {
             );
             return this.invalid()
               ? EMPTY
-              : this.store
-                  .receipt(id)
-                  .pipe(tap((receipt) => this.receipt.set(receipt)));
+              : this.store.receipt(id).pipe(
+                  tap((receipt) => {
+                    this.receipt.set(receipt);
+                    const failedIndex = this.steps().findIndex(
+                      (step) => step.verification?.passed === false
+                    );
+                    if (failedIndex >= 0)
+                      this.selectStep(failedIndex);
+                  })
+                );
           })
         ),
         takeUntilDestroyed(inject(DestroyRef))

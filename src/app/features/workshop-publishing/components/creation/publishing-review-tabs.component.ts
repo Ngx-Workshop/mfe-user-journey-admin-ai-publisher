@@ -24,9 +24,8 @@ export type PreviewSection = 'pages' | 'labs' | 'assessment';
           vertical() ? 'vertical' : 'horizontal'
         "
       >
-        @for (tab of tabs; track tab.id; let index = $index) {
+        @for (tab of tabs; track tab.id) {
           <button
-            [style.grid-row]="vertical() ? index * 2 + 1 : null"
             type="button"
             role="tab"
             [id]="tabId(tab.id)"
@@ -43,7 +42,6 @@ export type PreviewSection = 'pages' | 'labs' | 'assessment';
       @if (showOutline()) {
         <ngx-publishing-review-outline
           class="review__outline"
-          [style.grid-row]="vertical() ? outlineRow() : null"
           [draft]="draft()"
           [section]="section()"
           [(selected)]="selected"
@@ -71,14 +69,17 @@ export type PreviewSection = 'pages' | 'labs' | 'assessment';
       border-bottom: 3px solid transparent;
       color: var(--ngx-color-muted);
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.94rem;
       cursor: pointer;
-      white-space: nowrap;
+      white-space: normal;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-weight: 600;
     }
     .review__tabs [aria-selected='true'] {
       border-bottom-color: var(--ngx-color-primary);
       color: var(--ngx-color-primary);
-      background: var(--ngx-color-surface-high);
+      background: var(--ngx-color-surface-low);
     }
 
     :host([data-vertical='true']) .review__navigation {
@@ -99,6 +100,12 @@ export type PreviewSection = 'pages' | 'labs' | 'assessment';
     :host([data-vertical='true']) [aria-selected='true'] {
       border-inline-start-color: var(--ngx-color-primary);
     }
+    @media (max-width: 550px) {
+      .review__tabs button {
+        font-size: 0.8rem;
+        padding-inline: 2px;
+      }
+    }
     button:focus-visible {
       outline: 2px solid var(--ngx-color-primary);
       outline-offset: -2px;
@@ -112,11 +119,6 @@ export class PublishingReviewTabsComponent {
   readonly vertical = input(false);
   readonly showOutline = input(false);
   readonly selected = model(0);
-  outlineRow(): number {
-    return (
-      this.tabs.findIndex((tab) => tab.id === this.section()) * 2 + 2
-    );
-  }
   constructor() {
     let previousDraft: WorkshopDraft | undefined;
     let previousSection: PreviewSection | undefined;

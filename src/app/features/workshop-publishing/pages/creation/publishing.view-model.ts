@@ -79,7 +79,9 @@ export class PublishingViewModel {
             ? 'Ready for publication'
             : this.step() === 1
               ? this.draft()
-                ? 'Draft ready for review'
+                ? this.checksReady()
+                  ? 'Draft ready for review'
+                  : 'Checks need attention'
                 : 'Validate draft changes'
               : 'Start with your workshop brief'
   );

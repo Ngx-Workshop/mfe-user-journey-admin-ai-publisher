@@ -48,22 +48,6 @@ import { PublishingStatusComponent } from '../shared/publishing-status.component
             {{ row().workshopName ?? 'Workshop name unavailable' }}
           </span>
         </button>
-        <button
-          class="request-row__id"
-          type="button"
-          [cdkCopyToClipboard]="row().requestId"
-          (cdkCopyToClipboardCopied)="copied.set($event)"
-          [attr.aria-label]="
-            (row().draftId ? 'Copy draft ID ' : 'Copy request ID ') +
-            row().requestId
-          "
-          [title]="
-            row().draftId ? 'Copy draft ID' : 'Copy request ID'
-          "
-        >
-          <span>{{ row().requestId }}</span
-          ><mat-icon aria-hidden="true">content_copy</mat-icon>
-        </button>
         <p
           class="request-row__summary"
           [title]="
@@ -87,46 +71,59 @@ import { PublishingStatusComponent } from '../shared/publishing-status.component
             : ''
         }}</span>
       </div>
-      <ngx-publishing-status [status]="row().status" />
-      @if (row().draftId; as id) {
-        <!-- <button
-        mat-button
-        ngxButton
-        surface="glass"
-        class="request-row__continue"
-        type="button"
-        [disabled]="busy()"
-        (click)="resume.emit(id)"
-      >
-        Continue review
-      </button> -->
-      } @else if (row().workshopUrl; as url) {
-        <a
-          mat-icon-button
-          class="request-row__launch"
-          [href]="url"
-          target="_blank"
-          rel="noopener noreferrer"
-          [attr.aria-label]="
-            'Open workshop ' +
-            (row().workshopName ?? row().requestId) +
-            ' in a new tab'
-          "
-          title="Open workshop in a new tab"
-          ><mat-icon aria-hidden="true">open_in_new</mat-icon></a
-        >
-      } @else {
+      <div class="request-row__tools">
+        <ngx-publishing-status [status]="row().status" />
         <button
-          mat-icon-button
-          class="request-row__launch"
+          class="request-row__id"
           type="button"
-          disabled
-          aria-label="Workshop link unavailable"
-          title="Workshop link unavailable until the first step completes"
+          [cdkCopyToClipboard]="row().requestId"
+          (cdkCopyToClipboardCopied)="copied.set($event)"
+          [attr.aria-label]="
+            (row().draftId ? 'Copy draft ID ' : 'Copy request ID ') +
+            row().requestId
+          "
+          [title]="
+            (row().draftId ? 'Copy draft ID ' : 'Copy request ID ') +
+            row().requestId
+          "
         >
-          <mat-icon aria-hidden="true">open_in_new</mat-icon>
+          ID<span class="request-row__announcement">{{
+            row().requestId
+          }}</span
+          ><mat-icon aria-hidden="true">content_copy</mat-icon>
         </button>
-      }
+        @if (row().draftId) {
+          <mat-icon aria-hidden="true" class="request-row__arrow"
+            >chevron_right</mat-icon
+          >
+        } @else if (row().workshopUrl; as url) {
+          <a
+            mat-icon-button
+            class="request-row__launch"
+            [href]="url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="
+              'Open workshop ' +
+              (row().workshopName ?? row().requestId) +
+              ' in a new tab'
+            "
+            title="Open workshop in a new tab"
+            ><mat-icon aria-hidden="true">open_in_new</mat-icon></a
+          >
+        } @else {
+          <button
+            mat-icon-button
+            class="request-row__launch"
+            type="button"
+            disabled
+            aria-label="Workshop link unavailable"
+            title="Workshop link unavailable until the first step completes"
+          >
+            <mat-icon aria-hidden="true">open_in_new</mat-icon>
+          </button>
+        }
+      </div>
     </article>
   `,
   styles: [
@@ -135,22 +132,24 @@ import { PublishingStatusComponent } from '../shared/publishing-status.component
       :host {
         display: block;
         min-width: 0;
-        background: var(--ngx-color-surface-low);
+        background: var(--ngx-color-surface);
+        container-type: inline-size;
         @include mat.icon-button-density(-3);
       }
       .history__row {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
         gap: 0.5rem;
-        min-height: 68px;
-        padding: 6px 8px;
+        min-height: 94px;
+        padding: 14px var(--publisher-pad);
         border-bottom: 1px solid var(--ngx-color-border);
       }
       .history__row:hover,
       .history__row:focus-within {
-        background: var(--ngx-color-surface);
+        background: var(--ngx-color-surface-low);
+        box-shadow: inset 4px 0 var(--ngx-color-primary);
       }
       .request-row__labels {
         min-width: 0;
@@ -168,7 +167,7 @@ import { PublishingStatusComponent } from '../shared/publishing-status.component
       }
       .request-row__open {
         color: var(--ngx-color-text);
-        font: 600 0.75rem/1.5 var(--ngx-font-mono);
+        font: 600 1rem/1.4 var(--ngx-font-body);
       }
       .request-row__open::after {
         content: '';
@@ -189,8 +188,10 @@ import { PublishingStatusComponent } from '../shared/publishing-status.component
         outline: 2px solid var(--ngx-color-primary);
         outline-offset: -2px;
       }
-      .request-row__name,
-      .request-row__id span,
+      .request-row__name {
+        overflow-wrap: anywhere;
+      }
+
       .request-row__summary {
         overflow: hidden;
         text-overflow: ellipsis;
@@ -203,7 +204,7 @@ import { PublishingStatusComponent } from '../shared/publishing-status.component
         max-width: 100%;
         gap: 4px;
         color: var(--ngx-color-primary);
-        font: 500 0.65rem/1.5 var(--ngx-font-mono);
+        font: 500 0.85rem/1.5 var(--ngx-font-mono);
       }
       .request-row__id mat-icon {
         flex-shrink: 0;
@@ -219,20 +220,41 @@ import { PublishingStatusComponent } from '../shared/publishing-status.component
         outline-offset: 2px;
       }
       .request-row__summary {
-        margin: 0;
+        margin: 5px 0 0;
         color: var(--ngx-color-muted);
-        font-size: 0.7rem;
+        font-size: 0.9rem;
         line-height: 1.6;
       }
-      .request-row__continue {
-        position: relative;
-        z-index: 1;
-        font-size: 0.7rem;
+
+      .request-row__tools {
+        display: flex;
+        align-items: center;
+        gap: 14px;
       }
-      @media (max-width: 600px) {
-        .request-row__continue {
-          grid-column: 1 / -1;
-          justify-self: start;
+      .request-row__arrow {
+        color: var(--ngx-color-primary);
+      }
+      .request-row__id {
+        min-height: 40px;
+      }
+      @container (max-width: 540px) {
+        .history__row {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2px;
+          padding-block: 12px 6px;
+        }
+        .request-row__tools {
+          gap: 20px;
+        }
+        .request-row__tools ngx-publishing-status {
+          margin-inline-end: auto;
+        }
+        .request-row__summary {
+          white-space: normal;
+          overflow-wrap: anywhere;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
         }
       }
       .request-row__launch {
