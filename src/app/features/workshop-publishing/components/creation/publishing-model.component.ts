@@ -33,9 +33,16 @@ import { PublishingModelCatalog } from '../../models/publishing.models';
       <div class="model__rates" aria-live="polite">
         @for (option of catalog()?.models ?? []; track option.id) {
           @if (option.id === model().value) {
-            {{ price(option.inputUsdPerMillion) }} input /
-            {{ price(option.outputUsdPerMillion) }} output per 1M
-            tokens
+            @if (
+              option.inputUsdPerMillion === null &&
+              option.outputUsdPerMillion === null
+            ) {
+              Pricing unavailable for this model.
+            } @else {
+              {{ price(option.inputUsdPerMillion, 'input') }} /
+              {{ price(option.outputUsdPerMillion, 'output') }} per 1M
+              tokens
+            }
           }
         }
       </div>
@@ -80,9 +87,9 @@ export class PublishingModelComponent {
   readonly errors = input<readonly string[]>([]);
   readonly locked = input(false);
 
-  price(value: number | null): string {
+  price(value: number | null, direction: 'input' | 'output'): string {
     return value === null
-      ? 'Price unavailable'
-      : '$' + value.toFixed(2);
+      ? direction + ' price unavailable'
+      : '$' + value.toFixed(2) + ' ' + direction;
   }
 }

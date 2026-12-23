@@ -120,9 +120,26 @@ import { PublishingViewModel } from './publishing.view-model';
             (repair)="vm.repair($event)"
           />
         } @else {
-          <p>
-            Validate your draft to run checks and restore the preview.
-          </p>
+          @if (vm.initializing()) {
+            <p role="status">Loading saved checks…</p>
+          } @else if (vm.draft()) {
+            <p>Run checks before continuing to publication.</p>
+            <button
+              mat-button
+              type="button"
+              [disabled]="
+                vm.working() || vm.attempted() || !!vm.saveError()
+              "
+              (click)="vm.validate()"
+            >
+              Run checks
+            </button>
+          } @else {
+            <p>
+              Open Refine draft and validate your changes to restore
+              the preview.
+            </p>
+          }
         }
         <button
           publisherChecksActions

@@ -378,6 +378,56 @@ describe('AI Publisher routed journey', () => {
     await closed;
     expect(TestBed.inject(MatDialog).openDialogs.length).toBe(0);
   });
+  it('loads the current checks after reading a repaired draft’s comparison', async () => {
+    const id = '22222222-2222-4222-8222-222222222222';
+    const previousPreparationId =
+      '33333333-3333-4333-8333-333333333333';
+    const preparationId = '44444444-4444-4444-8444-444444444444';
+    const createdAt = '2026-11-07T12:00:00Z';
+    const harness = await RouterTestingHarness.create(
+      '/ai-publisher/new?draft=' + id
+    );
+    setup();
+    http.expectOne('/api/publisher/tools').flush({
+      structuredContent: {
+        data: {
+          draftId: id,
+          version: 2,
+          name: 'Revised draft',
+          json: '{}',
+          status: 'needs_attention',
+          previousPreparationId,
+          preparationId,
+          createdAt,
+          updatedAt: createdAt,
+        },
+      },
+    });
+    for (const current of [previousPreparationId, preparationId]) {
+      const request = http.expectOne('/api/publisher/tools');
+      expect(request.request.body).toEqual({
+        name: 'get_workshop_preparation',
+        input: { preparationId: current },
+      });
+      request.flush({
+        structuredContent: {
+          data: {
+            preparationId: current,
+            status: 'complete',
+            ready: false,
+            createdAt,
+            updatedAt: createdAt,
+            activities: [],
+            repairCount: 0,
+          },
+        },
+      });
+    }
+    const page = harness.routeDebugElement!
+      .componentInstance as PublishingComponent;
+    expect(page.vm.preparation()?.preparationId).toBe(preparationId);
+    expect(page.vm.checksReady()).toBeFalse();
+  });
   it('renders saved-source conflicts and retries without losing edits or session identity', async () => {
     const id = '22222222-2222-4222-8222-222222222222';
     const saved = {

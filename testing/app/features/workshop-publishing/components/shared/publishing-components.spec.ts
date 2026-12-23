@@ -315,11 +315,26 @@ describe('Publishing presentation components', () => {
     const element: HTMLElement = fixture.nativeElement;
     expect(
       element.querySelector('.model__rates')?.textContent
-    ).toContain('Price unavailable input');
+    ).toContain('input price unavailable');
     expect(
       element.querySelector('select')?.textContent
     ).not.toContain('output');
     expect(element.textContent).toContain('$2.00 output');
+    fixture.componentRef.setInput('catalog', {
+      models: [
+        {
+          id: 'test',
+          inputUsdPerMillion: null,
+          outputUsdPerMillion: null,
+        },
+      ],
+      defaultModel: 'test',
+      imageModel: 'image',
+    });
+    fixture.detectChanges();
+    expect(
+      element.querySelector('.model__rates')?.textContent?.trim()
+    ).toBe('Pricing unavailable for this model.');
     expect(
       element.querySelector('[role="alert"]')?.textContent
     ).toContain('Section access failed');

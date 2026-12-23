@@ -17,7 +17,9 @@ import {
   concatMap,
   defaultIfEmpty,
   defer,
+  endWith,
   exhaustMap,
+  ignoreElements,
   finalize,
   from,
   interval,
@@ -460,7 +462,10 @@ export class PublishingViewModel {
                       options: null,
                     });
                 }),
-                map(() => row)
+                // The store releases its busy guard on completion.
+                // Start the current read only after the comparison is done.
+                ignoreElements(),
+                endWith(row)
               )
           : of(row)
       ),
