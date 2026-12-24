@@ -112,9 +112,8 @@ import { PublishingRequestPanelComponent } from './publishing-request-panel.comp
       .request-workspace {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        height: clamp(440px, calc(100dvh - 368px), 760px);
+        align-items: start;
         min-width: 0;
-        grid-template-rows: minmax(0, 1fr);
       }
       .request-workspace--issues {
         grid-template-columns: minmax(0, 1.55fr) minmax(380px, 1fr);
@@ -127,12 +126,8 @@ import { PublishingRequestPanelComponent } from './publishing-request-panel.comp
         .history-layout {
           gap: 14px;
         }
-        .request-workspace {
-          height: max(490px, calc(100dvh - 400px));
-        }
         .request-workspace--issues {
           grid-template-columns: minmax(0, 1fr);
-          grid-template-rows: auto minmax(0, 1fr);
           gap: 14px;
         }
         .request-workspace__switch {

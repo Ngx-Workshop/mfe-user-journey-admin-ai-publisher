@@ -161,8 +161,6 @@ import { PublishingReceipt } from '../../models/publishing.models';
       .receipts__code {
         white-space: pre-wrap;
         overflow-wrap: anywhere;
-        max-height: 32rem;
-        overflow: auto;
         background: var(--ngx-color-surface-high);
         padding: 1rem;
       }

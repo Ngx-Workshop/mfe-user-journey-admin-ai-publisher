@@ -86,13 +86,17 @@ describe('Compact receipt detail', () => {
     expect(
       element.querySelector('.receipt__step-panel')?.textContent
     ).toContain('No result reported for this step.');
-    expect(
-      element
-        .querySelector(
-          '[aria-label="Scrollable publishing progress"]'
-        )
-        ?.getAttribute('tabindex')
-    ).toBe('0');
+    const bodies = element.querySelectorAll<HTMLElement>(
+      '.receipt-panel__body'
+    );
+    expect(bodies.length).toBe(3);
+    for (const body of bodies) {
+      expect(body.style.height).toBe('');
+      expect(body.hasAttribute('tabindex')).toBeFalse();
+      expect(getComputedStyle(body).overflowY).not.toMatch(
+        /auto|scroll/
+      );
+    }
     expect(element.textContent).toContain('Keep this request ID');
   });
   it('shows failed verification separately from completion and links the matching editor without publishing', async () => {

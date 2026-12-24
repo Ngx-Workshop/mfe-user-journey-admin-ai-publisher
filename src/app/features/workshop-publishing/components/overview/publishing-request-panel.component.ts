@@ -1,21 +1,14 @@
 import {
-  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  ElementRef,
-  inject,
   input,
   output,
-  signal,
-  viewChild,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { NgxPanel } from '@tmdjr/ngx-workshop-design-system';
 import type { HistoryRow } from '../../models/history.models';
-import { observePanelBody } from '../../utils/panel-body-viewport';
 import { PublishingRequestRowComponent } from './publishing-request-row.component';
 
 @Component({
@@ -64,11 +57,7 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
           </button>
         }
       </div>
-      <section
-        #body
-        class="request-panel__body"
-        [style.height.px]="bodyHeight()"
-      >
+      <section class="request-panel__body">
         @if (busy()) {
           <mat-progress-bar
             mode="indeterminate"
@@ -94,12 +83,9 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
         }
         <div
           class="request-panel__rows"
-          tabindex="0"
           role="region"
           [attr.aria-label]="
-            issues()
-              ? 'Scrollable publishing issues'
-              : 'Scrollable publishing requests'
+            issues() ? 'Publishing issues' : 'Publishing requests'
           "
         >
           @for (row of rows(); track row.requestId) {
@@ -144,8 +130,6 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
       :host {
         display: block;
         min-width: 0;
-        min-height: 0;
-        height: 100%;
         @include mat.icon-button-density(-3);
       }
       ngx-panel {
@@ -158,31 +142,10 @@ import { PublishingRequestRowComponent } from './publishing-request-row.componen
         font: var(--ngx-font-label);
         font-size: 0.9rem;
       }
-      .request-panel__body {
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .request-panel__rows {
-        flex: 1;
-        min-height: 0;
-        overflow: auto;
-        scrollbar-width: thin;
-      }
-      .request-panel__rows:focus-visible {
-        outline: 2px solid var(--ngx-color-primary);
-        outline-offset: -2px;
-      }
       .request-panel__error {
-        flex-shrink: 0;
-        max-height: 40%;
-        overflow: auto;
+        overflow-wrap: anywhere;
         color: var(--ngx-color-error);
         font-size: 0.95rem;
-      }
-      mat-progress-bar {
-        flex-shrink: 0;
       }
       .request-panel__empty {
         padding: 1rem;
@@ -215,21 +178,4 @@ export class PublishingRequestPanelComponent {
   readonly resume = output<string>();
   readonly hasMoreDrafts = input(false);
   readonly loadMoreDrafts = output<void>();
-  readonly bodyHeight = signal(0);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly body =
-    viewChild.required<ElementRef<HTMLElement>>('body');
-  private readonly destroyRef = inject(DestroyRef);
-  constructor() {
-    afterNextRender(() =>
-      this.destroyRef.onDestroy(
-        observePanelBody(
-          this.host.nativeElement,
-          this.body().nativeElement,
-          (height) => this.bodyHeight.set(height ?? 0),
-          'container'
-        )
-      )
-    );
-  }
 }

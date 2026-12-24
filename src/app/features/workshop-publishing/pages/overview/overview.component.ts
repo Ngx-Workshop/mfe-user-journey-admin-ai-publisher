@@ -3,7 +3,6 @@ import {
   Component,
   inject,
   OnInit,
-  signal,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PublishingActionsComponent } from '../../components/shared/publishing-actions.component';
@@ -13,7 +12,6 @@ import { OverviewViewModel } from './overview.view-model';
 @Component({
   host: {
     class: 'ngx-design-system ngx-publisher',
-    '[style.--publisher-action-bar-height.px]': 'actionBarHeight()',
   },
   selector: 'ngx-publishing-overview',
   imports: [PublishingActionsComponent, PublishingHistoryComponent],
@@ -22,7 +20,6 @@ import { OverviewViewModel } from './overview.view-model';
   template: `
     <ngx-publishing-actions
       heading="AI Publisher"
-      (heightChange)="actionBarHeight.set($event)"
       [disabled]="vm.busy()"
       (createWorkshop)="createWorkshop()"
     />
@@ -63,7 +60,6 @@ import { OverviewViewModel } from './overview.view-model';
   ],
 })
 export class OverviewComponent implements OnInit {
-  readonly actionBarHeight = signal(56);
   readonly vm = inject(OverviewViewModel);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);

@@ -38,7 +38,7 @@ on subscription. Model credentials stay server-side.
   It provides the shared creation VM, persistence VM and refinement controller.
 - `pages/creation/publishing-{brief,review,publication}-step.component.ts`: distinct
   orchestration for each workspace, consuming the same session VM. Review alone
-  owns responsive tab orientation and sticky preview/checks layout. Step components
+  owns tab orientation and content-height preview/checks layout. Step components
   are recreated during progress; form and material selection survive in the session.
 - `pages/creation/publishing-refinement.component.ts`: import/refinement dialog UI
   and scoped controller. Explicit injector sharing retains the creation session;
@@ -69,18 +69,8 @@ on subscription. Model credentials stay server-side.
   presentation only, typed inputs and user-intent outputs; no service/VM injection.
   Controls are supplied by the VM. `forms/publishing-form.ts` names the brief form.
 
-The creation shell is now 296 lines (formerly 822), receipt page 306 (formerly
-507), review-step compositor 265, and refinement dialog/controller 173. The shell
-keeps route protection, accessible phase focus and status/recovery composition;
-receipt keeps one responsive three-panel layout; review keeps one sticky
-three-column layout. These are cohesive inline-template/style exceptions, not
-permission to put step content back in the shell.
+The creation shell keeps route protection, accessible phase focus and recovery together. Receipt and review each own a responsive three-column layout. The history view combines request and issue lists, while each request row keeps identity, status, links and copy feedback together. The material review keeps content selection and safe previews together. Preparation owns compact and expanded evidence. These inline templates and styles stay with their respective presenters.
 
-Existing cohesive presenter exceptions: filters (340 lines, shared desktop/mobile
-fields and sizing), history (249, responsive request/issues layout), request panel
-(240, bounded list/loading/empty/error states), request row (265, identity/status/
-links/copy feedback), material review (263, content selection and safe previews),
-and preparation (241, compact/expanded evidence). No presenter owns server state.
 The creation command VM deliberately retains one exhaustMap stream for setup,
 preparation, repair, images and publication rather than parallel command owners
 that could bypass operation locks. Persistence is separate but still session-scoped.
@@ -467,3 +457,7 @@ receipts do not redirect. See spec 011 handoff for routed verification.
 ## Themed publisher · December 2026
 
 [020 Publisher themes](../specs/020-publisher-themes/spec.md) replaces the decorative shell inside the remote. PublishingActionsComponent loads the shared styles for all three routed pages. The selectors are scoped to the publisher and its projected refinement dialog. The common theme adapts NgxPanel and Material controls to the shell tokens. Check the card header, content, footer and measured panel heights when upgrading the design system. The catalog uses one responsive filter form. The receipt initially selects a failed verification if one is present. The original receipt status and step counts remain server-owned.
+
+## Page scrolling in the themed publisher
+
+The December 2026 revision to [020](../specs/020-publisher-themes/spec.md) supersedes the earlier bounded workspace descriptions. History, issues, the material outline, preview, checks, receipt information, progress and results use the document scrollbar. Each grid item sizes to its own content. Browser height is only a minimum for the page background. The creation step bar still reports its height for focus positioning. The narrow receipt switch stays accessible while reading long results and returns to the workspace start when changing panes. Dialogs retain screen limits and wide code may scroll horizontally.

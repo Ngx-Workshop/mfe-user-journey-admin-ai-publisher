@@ -305,6 +305,16 @@ describe('Workshop creation workspace', () => {
       '.publisher__review-layout > ngx-publishing-review-tabs'
     )!;
     expect(tabs.closest('ngx-panel')).toBeNull();
+    const activity = checks.querySelector<HTMLElement>(
+      '.checks-panel__body'
+    )!;
+    expect(activity.style.height).toBe('');
+    for (const region of [activity, tabs]) {
+      expect(getComputedStyle(region).overflowY).not.toMatch(
+        /auto|scroll/
+      );
+      expect(getComputedStyle(region).position).not.toBe('sticky');
+    }
     expect(element.textContent).not.toContain('Back to brief');
     expect(
       button('Continue to publish')

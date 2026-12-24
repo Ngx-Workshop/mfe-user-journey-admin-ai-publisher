@@ -187,21 +187,6 @@ import { PublishingViewModel } from './publishing.view-model';
     .publisher__material-tabs {
       --review-tabs-margin: 0;
       grid-area: tabs;
-      max-height: calc(
-        100dvh - var(--publisher-sticky-top) - var(
-            --publisher-action-height,
-            70px
-          ) -
-          16px
-      );
-      overflow: auto;
-      scrollbar-width: thin;
-      position: sticky;
-      top: calc(
-        var(--publisher-sticky-top) +
-          var(--publisher-action-height, 70px)
-      );
-      z-index: 2;
       background: var(--ngx-color-surface);
       border: 1px solid var(--ngx-color-border);
       border-radius: var(--ngx-radius);
@@ -209,42 +194,12 @@ import { PublishingViewModel } from './publishing.view-model';
     }
     .publisher__checks {
       grid-area: checks;
-      height: max(
-        0px,
-        calc(
-          100dvh - var(--publisher-sticky-top) - var(
-              --publisher-action-height,
-              70px
-            ) -
-            32px
-        )
-      );
-      display: block;
-      min-width: 0;
-      margin-top: 0;
-      position: sticky;
-      top: calc(
-        var(--publisher-sticky-top) +
-          var(--publisher-action-height, 70px) + 16px
-      );
       font-size: 0.95rem;
     }
     @media (max-width: 1100px) {
       .publisher__review-layout {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: 'tabs' 'preview' 'checks';
-      }
-      .publisher__material-tabs {
-        max-height: 300px;
-        position: static;
-      }
-      .publisher__preview-column {
-        padding-top: 0;
-      }
-      .publisher__checks {
-        margin-top: 0;
-        position: static;
-        height: clamp(500px, 72dvh, 750px);
       }
     }
   `,

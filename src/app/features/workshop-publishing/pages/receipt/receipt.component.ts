@@ -24,7 +24,6 @@ import { ReceiptViewModel } from './receipt.view-model';
 @Component({
   host: {
     class: 'ngx-design-system ngx-publisher',
-    '[style.--receipt-action-height.px]': 'actionBarHeight()',
   },
   selector: 'ngx-publishing-receipt',
   imports: [
@@ -41,7 +40,6 @@ import { ReceiptViewModel } from './receipt.view-model';
   template: `
     <ngx-publishing-actions
       heading="Publishing receipt"
-      (heightChange)="actionBarHeight.set($event)"
       [showBack]="true"
       [showCreate]="false"
       [disabled]="vm.busy()"
@@ -52,7 +50,7 @@ import { ReceiptViewModel } from './receipt.view-model';
       aria-label="Publishing receipt"
       [attr.aria-busy]="vm.busy()"
     >
-      <div class="receipt__workspace">
+      <div #workspace class="receipt__workspace">
         <div
           class="receipt__switch"
           role="group"
@@ -62,7 +60,7 @@ import { ReceiptViewModel } from './receipt.view-model';
             mat-button
             type="button"
             [attr.aria-pressed]="pane() === 'receipt'"
-            (click)="pane.set('receipt')"
+            (click)="showPane('receipt')"
           >
             Receipt
           </button>
@@ -70,7 +68,7 @@ import { ReceiptViewModel } from './receipt.view-model';
             mat-button
             type="button"
             [attr.aria-pressed]="pane() === 'progress'"
-            (click)="pane.set('progress')"
+            (click)="showPane('progress')"
           >
             Progress
           </button>
@@ -78,7 +76,7 @@ import { ReceiptViewModel } from './receipt.view-model';
             mat-button
             type="button"
             [attr.aria-pressed]="pane() === 'step'"
-            (click)="pane.set('step')"
+            (click)="showPane('step')"
           >
             Step details
           </button>
@@ -87,9 +85,7 @@ import { ReceiptViewModel } from './receipt.view-model';
           class="receipt__panel"
           [class.receipt__panel--hidden]="pane() !== 'receipt'"
           heading="Receipt details"
-          eyebrow="PUBLISHER / RECEIPT"
           shape="chamfered"
-          scrollLabel="Scrollable receipt details"
         >
           <button
             receiptPanelHeader
@@ -120,9 +116,7 @@ import { ReceiptViewModel } from './receipt.view-model';
           class="receipt__progress-panel"
           [class.receipt__panel--hidden]="pane() !== 'progress'"
           heading="Publishing progress"
-          eyebrow="PUBLISHER / STEPS"
           background="grid"
-          scrollLabel="Scrollable publishing progress"
         >
           <span receiptPanelHeader class="receipt__count"
             >{{ vm.steps().length }} steps</span
@@ -140,13 +134,9 @@ import { ReceiptViewModel } from './receipt.view-model';
         <ngx-receipt-workspace-panel
           #resultPanel
           class="receipt__step-panel"
-          [bounded]="false"
           [class.receipt__panel--hidden]="pane() !== 'step'"
-          [resetKey]="vm.selectedStep()"
           heading="Step details"
-          eyebrow="PUBLISHER / RESULT"
           shape="beveled"
-          scrollLabel="Scrollable selected step details"
         >
           @if (vm.selectedStep(); as step) {
             <ngx-receipt-step-result [step]="step" />
@@ -173,17 +163,8 @@ import { ReceiptViewModel } from './receipt.view-model';
       min-width: 0;
       color: var(--ngx-color-text);
       background: var(--ngx-color-canvas);
-      --receipt-toolbar-top: var(--publisher-toolbar-top, 72px);
-      --receipt-sticky-top: calc(var(--receipt-toolbar-top) + 16px);
-      --receipt-available-height: max(
-        180px,
-        calc(
-          100dvh - var(--receipt-sticky-top) - var(
-              --receipt-action-height,
-              145px
-            ) -
-            16px
-        )
+      --receipt-sticky-top: calc(
+        var(--publisher-toolbar-top, 72px) + 12px
       );
       @include mat.icon-button-density(-3);
     }
@@ -193,6 +174,7 @@ import { ReceiptViewModel } from './receipt.view-model';
       padding: 1rem 0;
     }
     .receipt__workspace {
+      scroll-margin-top: var(--receipt-sticky-top);
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr) minmax(
           0,
@@ -203,14 +185,7 @@ import { ReceiptViewModel } from './receipt.view-model';
       min-height: 0;
       min-width: 0;
     }
-    .receipt__panel,
-    .receipt__progress-panel {
-      position: sticky;
-      top: var(--receipt-sticky-top);
-      height: var(--receipt-available-height);
-    }
     .receipt__step-panel {
-      height: auto;
       scroll-margin-top: var(--receipt-sticky-top);
     }
     .receipt__switch {
@@ -232,11 +207,6 @@ import { ReceiptViewModel } from './receipt.view-model';
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto;
         gap: 0.5rem;
-      }
-      .receipt__panel,
-      .receipt__progress-panel {
-        position: relative;
-        top: auto;
       }
       .receipt__switch {
         position: sticky;
@@ -261,17 +231,13 @@ import { ReceiptViewModel } from './receipt.view-model';
         display: none;
       }
     }
-    @media (max-width: 720px) {
-      :host {
-        --receipt-toolbar-top: var(--publisher-toolbar-top, 72px);
-      }
-    }
   `,
 })
 export class ReceiptComponent implements OnInit {
   readonly vm = inject(ReceiptViewModel);
-  readonly actionBarHeight = signal(70);
   readonly pane = signal<'receipt' | 'progress' | 'step'>('receipt');
+  private readonly workspace =
+    viewChild.required<ElementRef<HTMLElement>>('workspace');
   private readonly resultPanel = viewChild.required<
     ReceiptWorkspacePanelComponent,
     ElementRef<HTMLElement>
@@ -288,6 +254,10 @@ export class ReceiptComponent implements OnInit {
         this.pane.set('receipt');
         this.vm.load(params.get('requestId') ?? '');
       });
+  }
+  showPane(pane: 'receipt' | 'progress' | 'step'): void {
+    this.pane.set(pane);
+    this.workspace().nativeElement.scrollIntoView({ block: 'start' });
   }
   selectStep(index: number): void {
     this.vm.selectStep(index);

@@ -57,7 +57,7 @@
     background: var(--ngx-color-surface);
     border-radius: var(--ngx-radius);
   }
-  // Retain NgxPanel slots, measurement and focus order without the legacy frame.
+  // Retain NgxPanel slots and focus order without the legacy frame.
   ngx-panel > .frame {
     padding: 0;
     border: 1px solid var(--ngx-color-border);

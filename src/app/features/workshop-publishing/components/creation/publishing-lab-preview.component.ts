@@ -105,9 +105,7 @@ import { WorkshopDraft } from '../../models/publishing.models';
       margin-top: 1.5rem;
     }
     .lab__instructions {
-      overflow: auto;
-    }
-    .lab__instructions {
+      overflow-x: auto;
       max-width: 78ch;
     }
     .lab__disclosure {

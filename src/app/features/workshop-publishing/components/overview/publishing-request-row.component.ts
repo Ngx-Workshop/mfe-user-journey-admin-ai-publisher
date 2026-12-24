@@ -188,15 +188,11 @@ import { PublishingStatusComponent } from '../shared/publishing-status.component
         outline: 2px solid var(--ngx-color-primary);
         outline-offset: -2px;
       }
-      .request-row__name {
+      .request-row__name,
+      .request-row__summary {
         overflow-wrap: anywhere;
       }
 
-      .request-row__summary {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
       .request-row__id {
         position: relative;
         z-index: 1;
@@ -248,13 +244,6 @@ import { PublishingStatusComponent } from '../shared/publishing-status.component
         }
         .request-row__tools ngx-publishing-status {
           margin-inline-end: auto;
-        }
-        .request-row__summary {
-          white-space: normal;
-          overflow-wrap: anywhere;
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
         }
       }
       .request-row__launch {

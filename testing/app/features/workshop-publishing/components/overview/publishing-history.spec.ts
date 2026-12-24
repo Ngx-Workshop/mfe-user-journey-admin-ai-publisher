@@ -50,6 +50,41 @@ describe('Publisher receipt workspace', () => {
     fixture.detectChanges();
     return fixture;
   }
+  it('grows with a long history without an inner vertical scrollbar', () => {
+    const fixture = create();
+    const longList = Array.from({ length: 32 }, (_, i) => ({
+      ...rows[0],
+      requestId: 'request-' + i,
+      summary: 'Completed publishing. '.repeat(10),
+    }));
+    fixture.componentRef.setInput('rows', longList);
+    fixture.componentRef.setInput('allRows', longList);
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    const main = element.querySelector<HTMLElement>(
+      '.request-workspace__main'
+    )!;
+    const list = main.querySelector<HTMLElement>(
+      '.request-panel__rows'
+    )!;
+    expect(list.querySelectorAll('.history__row').length).toBe(32);
+    expect(list.hasAttribute('tabindex')).toBeFalse();
+    expect(getComputedStyle(list).overflowY).not.toMatch(
+      /auto|scroll/
+    );
+    expect(
+      main.querySelector<HTMLElement>('.request-panel__body')!.style
+        .height
+    ).toBe('');
+    expect(list.scrollHeight).toBeLessThanOrEqual(
+      list.clientHeight + 1
+    );
+    expect(
+      main.getBoundingClientRect().bottom
+    ).toBeGreaterThanOrEqual(
+      list.lastElementChild!.getBoundingClientRect().bottom
+    );
+  });
   it('mixes drafts into request history and relays resume and pagination without receipt inspection', () => {
     const fixture = create();
     const draft: HistoryRow = {
